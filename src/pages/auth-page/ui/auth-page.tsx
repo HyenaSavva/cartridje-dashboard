@@ -1,11 +1,13 @@
-import { Input } from '@/shared/ui';
+import { AuthForm } from '@/features/auth-form';
+
+import styles from './auth-page.module.css';
 
 type AuthPageProps = { props?: string };
 
 export const AuthPage = (props: AuthPageProps) => {
   return (
-    <form>
-      <Input p={'time'} />
-    </form>
+    <div className={styles.container}>
+      <AuthForm />
+    </div>
   );
 };

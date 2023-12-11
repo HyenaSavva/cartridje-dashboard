@@ -16,3 +16,8 @@ export type User = {
   roles: string[];
   groups: string[];
 };
+
+export type LoginRequest = {
+  email: string;
+  password: string;
+};

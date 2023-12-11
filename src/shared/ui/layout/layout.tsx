@@ -1,10 +1,24 @@
-import { Suspense } from 'react';
+import { FC, ReactNode, Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 
-export const Layout = () => {
+import styles from './layout.module.css';
+
+type LayoutProps = {
+  sidebar: ReactNode;
+};
+
+export const Layout: FC<LayoutProps> = ({ sidebar }) => {
   return (
-    <Suspense fallback={<>Loading...</>}>
-      <Outlet />
-    </Suspense>
+    <>
+      <div className={styles.layout}>
+        {sidebar && sidebar}
+
+        <main>
+          <Suspense fallback={<>Loading...</>}>
+            <Outlet />
+          </Suspense>
+        </main>
+      </div>
+    </>
   );
 };

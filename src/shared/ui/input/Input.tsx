@@ -1,8 +1,7 @@
-import { InputText } from 'primereact/inputtext';
+import { InputText, type InputTextProps } from 'primereact/inputtext';
+import { FC, ForwardedRef } from 'react';
 
-type InputProps = { p: string };
-
-export const Input = (props: InputProps) => {
-  console.log(props);
-  return <InputText id='username' aria-describedby='username-help' />;
-};
+export const Input: FC<InputTextProps> = (
+  { ...params },
+  ref: ForwardedRef<HTMLInputElement>
+) => <InputText {...params} ref={ref} />;

@@ -1,11 +1,11 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { AuthPage } from '@/pages/auth-page';
-import { Layout } from '@/shared/ui';
+import { MainLayout } from './layouts/main-layout';
 
 export const appRouter = createBrowserRouter([
   {
     path: '/',
-    element: <Layout />,
+    element: MainLayout,
     children: [{ path: '', element: <AuthPage /> }],
   },
 ]);
