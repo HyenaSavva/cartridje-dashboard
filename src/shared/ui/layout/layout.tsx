@@ -13,7 +13,7 @@ export const Layout: FC<LayoutProps> = ({ sidebar }) => {
       <div className={styles.layout}>
         {sidebar && sidebar}
 
-        <main>
+        <main className={styles.main}>
           <Suspense fallback={<>Loading...</>}>
             <Outlet />
           </Suspense>

@@ -25,9 +25,9 @@ export const options = [
     icon: 'pi pi-fw pi-file',
     items: [
       {
-        label: 'Analitycs',
+        label: 'Dashboard',
         icon: 'pi pi-fw pi-plus',
-        to: '/',
+        to: '/dashboard',
       },
     ],
   },
@@ -47,8 +47,3 @@ export const options = [
     to: 'options',
   },
 ];
-
-export const throughOptions = {
-  headerAction: { style: { padding: '10px' } },
-  headerSubmenuIcon: { style: { position: 'absolute', right: 20 } },
-};
