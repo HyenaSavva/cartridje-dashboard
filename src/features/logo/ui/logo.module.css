@@ -1,0 +1,12 @@
+.logoContainer {
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+}
