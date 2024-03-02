@@ -1,0 +1,45 @@
+name: "[Staging] Project Cartridje Dashboard"
+
+on:
+  push:
+    branches: [ staging ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18.x]
+
+    steps:
+    - uses: actions/checkout@v2
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v2
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+    - name: Building
+      run: |
+        npm ci
+        npm run build
+    - name: Set up key
+      run: |
+        set -eu
+        mkdir "$HOME/.ssh"
+        echo "${{ secrets.cartridje_key }}" > "$HOME/.ssh/key"
+        chmod 600 "$HOME/.ssh/key"
+    - name: Sync files
+      shell: bash
+      env:
+        USER: ${{ secrets.cartridje_user }}
+        HOST: ${{ secrets.cartridje_host }}
+        DIST: ${{ secrets.cartridje_dist }}
+      run: rsync -e "ssh -i $HOME/.ssh/key -o StrictHostKeyChecking=no" -avz dist/* $USER@$HOST:$DIST
+    # - name: Recreate container
+    #   shell: bash
+    #   env:
+    #     USER: ${{ secrets.cartridje_user }}
+    #     HOST: ${{ secrets.cartridje_host }}
+    #     DIST: ${{ secrets.cartridje_dist }}
+    #   run: ssh -i $HOME/.ssh/key -o StrictHostKeyChecking=no $USER@$HOST "docker compose -f $DIST/docker-compose.yml up -d --build"
+

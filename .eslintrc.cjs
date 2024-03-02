@@ -21,7 +21,6 @@ module.exports = {
     'no-var': 'error',
     'no-unused-vars': 'off',
     'import/no-internal-modules': 'error',
-    'import/no-default-export': 'error',
     'boundaries/element-types': 'error',
     '@typescript-eslint/no-unused-vars': 'warn',
     '@typescript-eslint/no-explicit-any': 'error',

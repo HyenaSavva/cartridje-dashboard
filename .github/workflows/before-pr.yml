@@ -1,0 +1,20 @@
+name: before-pr
+on: [pull_request]
+jobs:
+  check-bats-version:
+    name: Install npm packages
+    runs-on: ubuntu-20.04
+    timeout-minutes: 3
+    strategy:
+      matrix:
+        node-version: [18.x]
+    steps:
+    - uses: actions/checkout@v2
+      with:
+        fetch-depth: 2
+
+    - name: Install a project with a clean slate
+      run: npm ci
+
+    - name: Check eslint rules
+      run: npm run lint
