@@ -1,2 +1,9 @@
-export type { User, UserCredentials, Token } from './types';
-export { userSlice } from './slice';
+export type {
+  User,
+  UserCredentials,
+  Token,
+  SignupRequest,
+  ForgotPasswordRequest,
+  ResetPasswordRequest,
+} from './types';
+export { userSlice, selectUserData, setUser } from './slice';

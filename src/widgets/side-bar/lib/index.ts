@@ -1,2 +1,2 @@
 export { getOptionsModel } from './helpers';
-export { options } from './constants';
+export { firstOptions, secondOptions } from './constants';

@@ -1,10 +1,10 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { config } from 'shared/lib';
+import { config } from '@/shared/lib';
 
 export const baseApi = createApi({
   reducerPath: 'api',
   baseQuery: fetchBaseQuery({
-    baseUrl: config.API_ENDPOINT,
+    baseUrl: config.API_SERVER_URL + '/api',
   }),
   endpoints: () => ({}),
 });

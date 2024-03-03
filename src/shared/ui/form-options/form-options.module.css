@@ -1,0 +1,15 @@
+.signup {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.checkbox {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.checkbox label {
+  user-select: none;
+  cursor: pointer;
+}

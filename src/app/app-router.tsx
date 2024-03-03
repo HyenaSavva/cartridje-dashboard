@@ -1,14 +1,23 @@
-import { createBrowserRouter } from 'react-router-dom';
-import { AuthPage } from '@/pages/auth-page';
-import { Dashboard } from '@/pages/dashboard';
-import { MainLayout } from './layouts/main-layout';
+import { Navigate, createBrowserRouter } from 'react-router-dom';
+import { AuthPages, Dashboard } from '@/pages';
+import { MainLayout, AuthLayout } from './layouts';
 
 export const appRouter = createBrowserRouter([
   {
-    path: '/',
-    element: MainLayout,
+    path: '/auth',
+    element: <AuthLayout />,
     children: [
-      { path: 'login', element: <AuthPage /> },
+      { path: '', element: <Navigate to='login' /> },
+      { path: '*', element: <AuthPages /> },
+    ],
+  },
+  {
+    path: '/',
+    element: <MainLayout />,
+    errorElement: <>404</>,
+
+    children: [
+      { path: '*', element: <Navigate to='/' /> },
       { path: 'dashboard', element: <Dashboard /> },
     ],
   },

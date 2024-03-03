@@ -4,7 +4,7 @@ import { Outlet } from 'react-router-dom';
 import styles from './layout.module.css';
 
 type LayoutProps = {
-  sidebar: ReactNode;
+  sidebar?: ReactNode;
 };
 
 export const Layout: FC<LayoutProps> = ({ sidebar }) => {
@@ -14,6 +14,7 @@ export const Layout: FC<LayoutProps> = ({ sidebar }) => {
         {sidebar && sidebar}
 
         <main className={styles.main}>
+          {/* TODO: add loading component */}
           <Suspense fallback={<>Loading...</>}>
             <Outlet />
           </Suspense>

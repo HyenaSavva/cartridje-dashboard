@@ -1,4 +1,15 @@
 /* eslint-disable import/no-internal-modules */
-
-export { userSlice } from './model';
-export type { LoginRequest } from './model/types';
+export { userSlice, selectUserData, setUser } from './model';
+export type {
+  LoginRequest,
+  SignupRequest,
+  ForgotPasswordRequest,
+  ResetPasswordRequest,
+} from './model/types';
+export {
+  useLoginMutation,
+  useRegisterMutation,
+  useForgotPasswordMutation,
+  useResetPasswordMutation,
+  useValidateTokenQuery,
+} from './api/user-api';

@@ -5,19 +5,59 @@ export type UserCredentials = {
 };
 
 export type Token = {
-  name: string;
   token: string;
-  expire: number;
+};
+
+export enum UserStates {
+  ACTIVE = 'active',
+  EMAIL_CONFIRMATION_PENDING = 'email_confirmation_pending',
+}
+
+export enum Roles {
+  Root = 'Root',
+}
+
+export enum RoleTypes {
+  ROOT = 'root',
+  EMPLOYEE = 'employee',
+  CLIENT = 'client',
+}
+
+export type Credentials = {
+  id: number;
+  name: string;
+  // roleId: number; not usable in the current state
+  roleName: string;
+  roleType: RoleTypes;
+  state: UserStates;
+  email: string;
 };
 
 export type User = {
-  id: string;
-  credentials: { email: string; password: string };
-  roles: string[];
-  groups: string[];
+  token: string | null;
+  credentials: Credentials | null;
 };
 
 export type LoginRequest = {
   email: string;
   password: string;
+  remember: boolean;
+};
+
+export type SignupRequest = {
+  name: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+};
+
+export type ForgotPasswordRequest = {
+  email: string;
+};
+
+export type ResetPasswordRequest = {
+  email: string;
+  password: string;
+  confirmPassword: string;
+  token: string;
 };
