@@ -4,12 +4,14 @@ import { FC, memo } from 'react';
 import { SubmitHandler } from 'react-hook-form';
 import { ErrorResponse } from 'react-router-dom';
 
-import {
-  ResetPasswordRequest,
-  useResetPasswordMutation,
-} from '@/entities/user';
+import { ResetPasswordRequest, useResetPasswordMutation } from '@/entities/user';
 import { useFormValidation, useGetQueryParams } from '@/shared/lib';
-import { AuthButton, FormTitle, Password, useToast } from '@/shared/ui';
+import {
+  AuthButton,
+  FormTitle,
+  Password,
+  useToast
+} from '@/shared/ui';
 import styles from '../../auth-forms.module.css';
 import { resetPasswordFormSchema } from '../lib';
 
@@ -19,14 +21,15 @@ type FormValuesProps = {
 };
 
 export const ResetPasswordForm: FC = memo(() => {
-  const { register, handleSubmit, errors } = useFormValidation<FormValuesProps>(
+  const {
+    register, handleSubmit, errors
+  } = useFormValidation<FormValuesProps>(
     resetPasswordFormSchema
   );
   const [, { isLoading }] = useResetPasswordMutation();
   const { toastRef, showToast } = useToast();
   const { email, token } = useGetQueryParams(['email', 'token']);
-  const passwordError = errors['password']?.message;
-  const confirmPasswordError = errors['password']?.message;
+  const { password: passwordError, confirmPassword: confirmPasswordError } = errors;
 
   const onSubmit: SubmitHandler<FormValuesProps> = async (credentials) => {
     try {
@@ -54,12 +57,12 @@ export const ResetPasswordForm: FC = memo(() => {
       <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
         <Password
           {...register('password')}
-          error={passwordError}
+          error={passwordError?.message}
           label='Password'
         />
         <Password
           {...register('confirmPassword')}
-          error={confirmPasswordError}
+          error={confirmPasswordError?.message}
           label='Confirm Password'
         />
         <Toast ref={toastRef} />

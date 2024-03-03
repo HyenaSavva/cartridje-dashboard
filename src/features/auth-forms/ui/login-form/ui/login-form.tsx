@@ -10,7 +10,11 @@ import {
   ErrorResponse,
 } from 'react-router-dom';
 
-import { LoginRequest, setUser, useLoginMutation } from '@/entities/user';
+import {
+  LoginRequest,
+  setUser,
+  useLoginMutation
+} from '@/entities/user';
 import { useFormValidation } from '@/shared/lib';
 import { useAppDispatch } from '@/shared/model';
 import {
@@ -24,15 +28,16 @@ import styles from '../../auth-forms.module.css';
 import { loginFormSchema } from '../lib';
 
 export const LoginForm: FC = memo(() => {
-  const { register, handleSubmit, errors } =
+  const {
+    register,
+    handleSubmit,
+    errors
+  } =
     useFormValidation<LoginRequest>(loginFormSchema);
   const [login, { isLoading }] = useLoginMutation();
   const { toastRef, showToast } = useToast();
-  const dispatch = useAppDispatch();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const passwordError = errors['password']?.message;
-  const emailError = errors['email']?.message;
+  const [dispatch, navigate, location] = [useAppDispatch(), useNavigate(), useLocation()];
+  const { password: passwordError, email: emailError } = errors;
 
   const onSubmit: SubmitHandler<LoginRequest> = async (loginRequest) => {
     try {
@@ -58,7 +63,7 @@ export const LoginForm: FC = memo(() => {
       <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
         <FormInput
           {...register('email')}
-          error={emailError}
+          error={emailError?.message}
           label='Email'
           placeholder='Email'
           icon='pi pi-envelope'
@@ -67,7 +72,7 @@ export const LoginForm: FC = memo(() => {
         />
         <Password
           {...register('password')}
-          error={passwordError}
+          error={passwordError?.message}
           label='Password'
           placeholder='Password'
           id='password'

@@ -26,12 +26,13 @@ export const SignUpForm: FC = memo(() => {
     useFormValidation<SignupRequest>(signupFormSchema);
   const [registerUser, { isLoading }] = useRegisterMutation();
   const { toastRef, showToast } = useToast();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const passwordError = errors['password']?.message;
-  const nameError = errors['name']?.message;
-  const emailError = errors['email']?.message;
-  const confirmPasswordError = errors['confirmPassword']?.message;
+  const [navigate, location] = [useNavigate(), useLocation()];
+  const {
+    password: passwordError,
+    name: nameError,
+    email: emailError,
+    confirmPassword: confirmPasswordError
+  } = errors
 
   const onSubmit: SubmitHandler<SignupRequest> = async (registerRequest) => {
     try {
@@ -55,16 +56,16 @@ export const SignUpForm: FC = memo(() => {
         Hello
       </FormTitle>
       <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-        <FormInput {...register('name')} error={nameError} label='Name' />
-        <FormInput {...register('email')} error={emailError} label='Email' />
+        <FormInput {...register('name')} error={nameError?.message} label='Name' />
+        <FormInput {...register('email')} error={emailError?.message} label='Email' />
         <Password
           {...register('password')}
-          error={passwordError}
+          error={passwordError?.message}
           label='Password'
         />
         <Password
           {...register('confirmPassword')}
-          error={confirmPasswordError}
+          error={confirmPasswordError?.message}
           label='Confirm Password'
         />
         <div style={{ userSelect: 'none' }}>
