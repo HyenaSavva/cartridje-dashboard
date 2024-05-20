@@ -5,5 +5,7 @@ export type {
   SignupRequest,
   ForgotPasswordRequest,
   ResetPasswordRequest,
+  RedirectResponse,
+  ValidateTokenRequest,
 } from './types';
 export { userSlice, selectUserData, setUser } from './slice';

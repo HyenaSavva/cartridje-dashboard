@@ -61,3 +61,12 @@ export type ResetPasswordRequest = {
   confirmPassword: string;
   token: string;
 };
+
+export type RedirectResponse = {
+  redirectTo: string;
+};
+
+export type ValidateTokenRequest = {
+  email: string;
+  token: string;
+};

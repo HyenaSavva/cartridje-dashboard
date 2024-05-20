@@ -5,6 +5,7 @@ export const baseApi = createApi({
   reducerPath: 'api',
   baseQuery: fetchBaseQuery({
     baseUrl: config.API_SERVER_URL + '/api',
+    validateStatus: ({ status }) => status < 400,
   }),
   endpoints: () => ({}),
 });

@@ -1,11 +1,13 @@
 import { baseApi } from '@/shared/api';
 import type {
-  UserCredentials,
+  User,
   Token,
+  UserCredentials,
   SignupRequest,
   ForgotPasswordRequest,
-  User,
   ResetPasswordRequest,
+  ValidateTokenRequest,
+  RedirectResponse,
 } from '../model';
 
 export const userApi = baseApi.injectEndpoints({
@@ -17,7 +19,7 @@ export const userApi = baseApi.injectEndpoints({
         body: credentials,
       }),
     }),
-    register: build.mutation<void, SignupRequest>({
+    register: build.mutation<RedirectResponse, SignupRequest>({
       query: (credentials) => ({
         method: 'post',
         url: 'auth/register',
@@ -38,9 +40,10 @@ export const userApi = baseApi.injectEndpoints({
         body: resetPasswordRequest,
       }),
     }),
-    validateToken: build.query<void, { email: string; token: string }>({
+    //TODO: Change to token api
+    validateToken: build.query<RedirectResponse, ValidateTokenRequest>({
       query: ({ email, token }) => ({
-        url: `auth/confirmation/validate?email=${email}&token=${token}`,
+        url: `confirmation/confirm?email=${email}&token=${token}`,
       }),
     }),
   }),

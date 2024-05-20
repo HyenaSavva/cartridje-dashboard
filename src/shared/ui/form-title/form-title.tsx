@@ -4,14 +4,14 @@ import styles from './form-title.module.css';
 
 interface FormTitleProps {
   children: ReactNode;
-  subtitle: string;
+  subtitle?: string;
 }
 
 export const FormTitle: FC<FormTitleProps> = ({ children, subtitle }) => {
   return (
     <header className={styles.header}>
       <div className={styles.title}>{children}</div>
-      <p className={styles.subtitle}>{subtitle}</p>
+      {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
     </header>
   );
 };

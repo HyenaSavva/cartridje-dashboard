@@ -7,4 +7,5 @@ export { InputPlaceholder } from './input-placeholder/input-placeholder';
 export { FormTitle } from './form-title/form-title';
 export { FormOptions } from './form-options/form-options';
 export { AuthButton } from './auth-inputs/auth-button';
+export { Confirm } from './confirm/confirm';
 export { useToast } from './toast/toats';
