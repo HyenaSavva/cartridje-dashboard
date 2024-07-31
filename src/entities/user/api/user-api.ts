@@ -1,7 +1,6 @@
 import { baseApi, UserApiEndpoints } from '@/shared/api';
 import type {
   User,
-  Token,
   UserCredentials,
   SignupRequest,
   ForgotPasswordRequest,
@@ -25,7 +24,7 @@ export const userApi = baseApi.injectEndpoints({
         body: credentials,
       }),
     }),
-    forgotPassword: build.mutation<Token, ForgotPasswordRequest>({
+    forgotPassword: build.mutation<RedirectResponse, ForgotPasswordRequest>({
       query: (email) => ({
         method: 'post',
         url: UserApiEndpoints.ForgotPassword,
@@ -42,6 +41,11 @@ export const userApi = baseApi.injectEndpoints({
     //TODO: Change to token api
     validateToken: build.query<RedirectResponse, ValidateTokenRequest>({
       query: ({ email, token }) => ({
+        url: UserApiEndpoints.ConfirmToken + `?email=${email}&token=${token}`,
+      }),
+    }),
+    confirmToken: build.query<RedirectResponse, ValidateTokenRequest>({
+      query: ({ email, token }) => ({
         url: UserApiEndpoints.ValidateToken + `?email=${email}&token=${token}`,
       }),
     }),
@@ -54,4 +58,5 @@ export const {
   useForgotPasswordMutation,
   useResetPasswordMutation,
   useValidateTokenQuery,
+  useConfirmTokenQuery,
 } = userApi;

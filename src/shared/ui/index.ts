@@ -8,4 +8,5 @@ export { FormTitle } from './form-title/form-title';
 export { FormOptions } from './form-options/form-options';
 export { AuthButton } from './auth-inputs/auth-button';
 export { Confirm } from './confirm/confirm';
+export { ConfirmButton } from './confirm-button/confirm-button';
 export { useToast } from './toast/toats';

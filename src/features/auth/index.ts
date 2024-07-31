@@ -5,3 +5,4 @@ export { ForgotPasswordForm } from './ui/auth-forms/forgot-password-form';
 export { ResetPasswordForm } from './ui/auth-forms/reset-password-form';
 export { SignUpRedirect } from './ui/signup-redirect/signup-redirect';
 export { SignUpConfirm } from './ui/signup-confirm/signup-confirm';
+export { ResetPasswordConfirm } from './ui/reset-confirm/reset-confirm';

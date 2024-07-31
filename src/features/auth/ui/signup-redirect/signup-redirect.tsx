@@ -1,14 +1,14 @@
 import { Button } from 'primereact/button';
 import { FC } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { useQueryParams } from '@/shared';
 import { Confirm } from '@/shared/ui';
 
 import styles from './signup-redirect.module.css';
 
 export const SignUpRedirect: FC = () => {
-  const [searchParams] = useSearchParams();
+  const { email } = useQueryParams();
   const navigate = useNavigate();
-  const email = searchParams.get('email') as string;
   const subtitle = `Confirm your email at address "${email}" by clicking the link we sent you.`;
 
   const resendConfirmation = () => {}; //TODO: implement resendConfirmation request

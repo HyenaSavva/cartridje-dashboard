@@ -1,6 +1,6 @@
 import { Navigate, Outlet, RouteObject, useRoutes } from 'react-router-dom';
-import { ForgotPasswordForm, ResetPasswordForm, LoginForm, SignUpForm } from '@/features/auth';
-
+import { ForgotPasswordForm, LoginForm, ResetPasswordForm, SignUpForm } from '@/features/auth';
+import { RequiresQueryParams } from '@/shared';
 import styles from './auth-pages.module.css';
 
 export const AuthPages = () => {
@@ -19,7 +19,11 @@ export const AuthPages = () => {
         { path: 'forgot-password', element: <ForgotPasswordForm /> },
         {
           path: 'reset-password',
-          element: <ResetPasswordForm />,
+          element: (
+            <RequiresQueryParams requiredParams={['email', 'token']}>
+              <ResetPasswordForm />
+            </RequiresQueryParams>
+          ),
         },
       ],
     },

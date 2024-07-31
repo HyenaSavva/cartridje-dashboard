@@ -3,5 +3,6 @@ export enum UserApiEndpoints {
   Register = 'auth/register',
   ForgotPassword = 'auth/forgot',
   ResetPassword = 'auth/reset',
-  ValidateToken = 'confirmation/confirm',
+  ConfirmToken = 'confirmation/confirm',
+  ValidateToken = 'confirmation/validate',
 }

@@ -2,47 +2,36 @@ import { Toast } from 'primereact/toast';
 
 import { FC, memo } from 'react';
 import { SubmitHandler } from 'react-hook-form';
-import {
-  useNavigate,
-  useLocation,
-  Link,
-  ErrorResponse,
-} from 'react-router-dom';
+import { Link, ErrorResponse } from 'react-router-dom';
 
-import {
-  ForgotPasswordRequest,
-  useForgotPasswordMutation,
-} from '@/entities/user';
+import { ForgotPasswordRequest, useForgotPasswordMutation } from '@/entities/user';
 import { useFormValidation } from '@/shared/lib';
 import { AuthButton, FormInput, FormTitle, useToast } from '@/shared/ui';
 import styles from '../../auth-forms.module.css';
 import { forgotPasswordFormSchema } from '../lib';
 
 export const ForgotPasswordForm: FC = memo(() => {
-  const { register, handleSubmit, errors } = useFormValidation(
-    forgotPasswordFormSchema
-  );
+  const { register, handleSubmit, errors } = useFormValidation(forgotPasswordFormSchema);
   const [forgotPassword, { isLoading }] = useForgotPasswordMutation();
   const { toastRef, showToast } = useToast();
-  const navigate = useNavigate();
-  const location = useLocation();
   const emailError = errors['email']?.message;
 
-  const onSubmit: SubmitHandler<ForgotPasswordRequest> = async (
-    forgotPasswordRequest
-  ) => {
+  const onSubmit: SubmitHandler<ForgotPasswordRequest> = async (forgotPasswordRequest) => {
     try {
-      const payload = await forgotPassword(forgotPasswordRequest).unwrap();
-      console.log(payload);
-
-      navigate(location.state?.from?.pathname);
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { redirectTo } = await forgotPassword(forgotPasswordRequest).unwrap(); // TODO: make use of redirectTo
+      showToast({
+        severity: 'success',
+        summary: 'Success',
+        message: 'Password reset email sent. Check your inbox.',
+        life: 8000,
+      });
     } catch (err) {
       showToast({
         severity: 'error',
         summary: 'Error',
         message: (err as ErrorResponse).data?.message,
       });
-      console.log(err);
     }
   };
 

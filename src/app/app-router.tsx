@@ -1,9 +1,9 @@
 import { Navigate, createBrowserRouter } from 'react-router-dom';
 import { AuthPages, Dashboard } from '@/pages';
-import { SignUpConfirm, SignUpRedirect } from '@/features/auth';
+import { SignUpConfirm, SignUpRedirect, ResetPasswordConfirm } from '@/features/auth';
+import { RequiresQueryParams } from '@/shared';
 import { Layout } from '@/shared/ui';
 import { MainLayout, AuthLayout } from './layouts';
-import { RequiresQueryParams } from './wrappers/RequiresQueryParams';
 
 export const appRouter = createBrowserRouter([
   {
@@ -30,7 +30,10 @@ export const appRouter = createBrowserRouter([
         <Layout />
       </RequiresQueryParams>
     ),
-    children: [{ path: 'email', element: <SignUpConfirm /> }],
+    children: [
+      { path: 'email', element: <SignUpConfirm /> },
+      { path: 'reset', element: <ResetPasswordConfirm /> },
+    ],
   },
   {
     path: '/',

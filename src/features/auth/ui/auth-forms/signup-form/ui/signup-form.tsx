@@ -14,7 +14,7 @@ export const SignUpForm: FC = memo(() => {
   const { register, handleSubmit, errors } = useFormValidation<SignupRequest>(signupFormSchema);
   const [registerUser, { error, isLoading }] = useRegisterMutation();
   const { toastRef, showToast } = useToast();
-  const [navigate, location] = [useNavigate(), useLocation()];
+  const [navigate] = [useNavigate(), useLocation()];
   const {
     password: passwordError,
     name: nameError,

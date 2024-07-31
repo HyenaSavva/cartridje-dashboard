@@ -13,11 +13,7 @@ interface ToastReturnType {
 export const useToast = (): ToastReturnType => {
   const toastRef = useRef<PrimeToast>(null);
 
-  const showToast = ({
-    severity,
-    summary,
-    message = 'Default message',
-  }: ShowProps = {}) => {
+  const showToast = ({ severity, summary, message = 'An error occured' }: ShowProps = {}) => {
     toastRef.current?.show({
       severity,
       summary,

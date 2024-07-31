@@ -12,4 +12,5 @@ export {
   useForgotPasswordMutation,
   useResetPasswordMutation,
   useValidateTokenQuery,
+  useConfirmTokenQuery,
 } from './api/user-api';
