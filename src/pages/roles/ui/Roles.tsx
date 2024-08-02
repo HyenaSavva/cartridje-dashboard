@@ -84,7 +84,7 @@ export const Roles = () => {
   return (
     <>
       <Dialog
-        header='Header'
+        header='Create role'
         draggable={false}
         visible={addRoleDialog}
         onHide={closeCreateRoleDialog}

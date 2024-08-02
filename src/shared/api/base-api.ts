@@ -3,7 +3,7 @@ import { config } from '@/shared/lib';
 
 export const baseApi = createApi({
   reducerPath: 'api',
-  tagTypes: ['Roles'],
+  tagTypes: ['Roles', 'Categories'],
   baseQuery: fetchBaseQuery({
     baseUrl: config.API_SERVER_URL + '/api',
     validateStatus: ({ status }) => status < 400,
