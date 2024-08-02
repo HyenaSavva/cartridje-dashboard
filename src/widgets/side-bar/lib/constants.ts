@@ -32,9 +32,9 @@ export const firstOptions = [
     ],
   },
   {
-    label: 'Front Pages',
-    icon: 'pi pi-fw pi-plus',
-    to: '/pages',
+    label: 'Manufactures',
+    icon: 'pi pi-building',
+    to: '/manufacturers',
   },
   {
     label: 'Page Layout',

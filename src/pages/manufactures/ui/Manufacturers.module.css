@@ -1,0 +1,25 @@
+:root {
+  --headHeight: 80px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table {
+  height: calc(100% - var(--headHeight));
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+}
+
+.tableCell {
+  min-width: 200px;
+  max-width: 600px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  white-space: normal;
+}

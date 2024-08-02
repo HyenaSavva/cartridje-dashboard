@@ -1,5 +1,5 @@
 import { Navigate, createBrowserRouter } from 'react-router-dom';
-import { AuthPages, Dashboard } from '@/pages';
+import { AuthPages, Dashboard, Manufacturers } from '@/pages';
 import { SignUpConfirm, SignUpRedirect, ResetPasswordConfirm } from '@/features/auth';
 import { RequiresQueryParams } from '@/shared';
 import { Layout } from '@/shared/ui';
@@ -43,6 +43,7 @@ export const appRouter = createBrowserRouter([
     children: [
       { path: '*', element: <Navigate to='/' /> },
       { path: 'dashboard', element: <Dashboard /> },
+      { path: 'manufacturers', element: <Manufacturers /> },
     ],
   },
 ]);
