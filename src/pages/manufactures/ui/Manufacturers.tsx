@@ -27,10 +27,11 @@ export const Manufacturers = () => {
   const { toastRef, showToast } = useToast();
 
   useEffect(() => {
+    refetch();
     if (data) {
       setManufacturers(data);
     }
-  }, [data, refetch]);
+  }, []);
 
   useEffect(() => {
     if (error) {
@@ -79,7 +80,7 @@ export const Manufacturers = () => {
       onClick={async () => {
         try {
           selectedManufacturer && (await deleteManufacturer(selectedManufacturer.id));
-          handleRefetch();
+          await handleRefetch();
         } catch (err) {
           const message = (err as ErrorResponse).data.message;
           showToast({ severity: 'error', summary: 'Error', message });
