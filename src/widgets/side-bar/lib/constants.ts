@@ -37,6 +37,11 @@ export const firstOptions = [
     to: '/manufacturers',
   },
   {
+    label: 'Roles',
+    icon: 'pi pi-check-circle',
+    to: '/roles',
+  },
+  {
     label: 'Page Layout',
     disabled: true,
     icon: 'pi pi-file',

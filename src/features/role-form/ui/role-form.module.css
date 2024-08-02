@@ -1,0 +1,27 @@
+.form {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 32rem;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.error {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 12px;
+}
+
+.footer {
+  display: flex;
+  gap: .5rem;
+  width: 100%;
+  justify-content: end;
+}

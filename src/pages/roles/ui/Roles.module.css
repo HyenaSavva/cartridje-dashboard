@@ -1,0 +1,13 @@
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table {
+  height: calc(100% - 80px);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+}
