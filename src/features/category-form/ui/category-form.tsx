@@ -6,31 +6,26 @@ import { SubmitHandler } from 'react-hook-form';
 import { ErrorResponse } from 'react-router-dom';
 import { Category, CategoryCreateRequest } from '@/entities/categories';
 import { useFormValidation } from '@/shared/lib';
-import { InputPlaceholder } from '@/shared/ui';
+import { InputPlaceholder, useToast } from '@/shared/ui';
 import { categorySchema } from '../lib';
 
 import styles from './category-form.module.css';
 
-type ToastFunction = (message: string) => void;
-
 interface CategoryFormProps {
-  setVisible: (value: boolean) => void;
+  hideForm: () => void;
   handleAction: (categoryRequest: CategoryCreateRequest) => Promise<Category>;
   actionButtonLabel: string;
-  showSuccess: ToastFunction;
-  showError: ToastFunction;
 }
 
 export const CategoryForm: FC<CategoryFormProps> = ({
-  setVisible,
+  hideForm,
   handleAction,
-  showSuccess,
-  showError,
   actionButtonLabel = 'Action',
 }) => {
   const { register, handleSubmit, errors } =
     useFormValidation<CategoryCreateRequest>(categorySchema);
   const [isLoading, setIsLoading] = useState(false);
+  const { showSuccess, showError } = useToast();
 
   const onSubmit: SubmitHandler<CategoryCreateRequest> = async (categoryRequest) => {
     setIsLoading(true);
@@ -41,7 +36,7 @@ export const CategoryForm: FC<CategoryFormProps> = ({
       showError((err as ErrorResponse).data.message);
     }
     setIsLoading(false);
-    setVisible(false);
+    hideForm();
   };
 
   return (
@@ -74,7 +69,7 @@ export const CategoryForm: FC<CategoryFormProps> = ({
         )}
       </div>
       <div className={styles.footer}>
-        <Button onClick={() => setVisible(false)} type='button' outlined className={styles.button}>
+        <Button onClick={() => hideForm()} type='button' outlined className={styles.button}>
           Close
         </Button>
         <Button loading={isLoading} type='submit' className={styles.button}>

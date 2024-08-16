@@ -2,7 +2,6 @@ import { Button } from 'primereact/button';
 import { Column } from 'primereact/column';
 import { DataTable, DataTableRowEditCompleteEvent } from 'primereact/datatable';
 import { Dialog } from 'primereact/dialog';
-import { Toast } from 'primereact/toast';
 import { useEffect, useState } from 'react';
 import { ErrorResponse } from 'react-router-dom';
 import { ManufacturerAddForm } from '@/features/manufacturer-add-form';
@@ -24,7 +23,7 @@ export const Manufacturers = () => {
   const [deleteManufacturer] = useDeleteManufacturerMutation();
   const [manufacturers, setManufacturers] = useState<Manufacturer[] | null>(data || null);
   const [selectedManufacturer, setSelectedManufacturer] = useState<Manufacturer | null>(null);
-  const { toastRef, showToast } = useToast();
+  const { showError, showSuccess } = useToast();
 
   useEffect(() => {
     refetch();
@@ -36,9 +35,9 @@ export const Manufacturers = () => {
   useEffect(() => {
     if (error) {
       const message = (error as ErrorResponse).data.message;
-      showToast({ severity: 'error', summary: 'Error', message });
+      showError(message);
     }
-  }, [error, showToast]);
+  }, [error]);
 
   const handleRefetch = async () => {
     await refetch();
@@ -50,24 +49,16 @@ export const Manufacturers = () => {
     const { id, description, name, image } = newData;
 
     if (!description || !name) {
-      return showToast({
-        severity: 'error',
-        summary: 'Error',
-        message: 'Name and description must be filled.',
-      });
+      return showError('Name and description must be filled.');
     }
 
     try {
       await patchManufacturer({ id, data: { description, name, image } });
       await handleRefetch();
-      showToast({
-        severity: 'success',
-        summary: 'Success',
-        message: 'Manufacturer updated successfully.',
-      });
+      showSuccess('Manufacturer updated successfully.');
     } catch (err) {
       const message = (err as ErrorResponse).data.message;
-      showToast({ severity: 'error', summary: 'Error', message });
+      showError(message);
     }
   };
 
@@ -83,7 +74,7 @@ export const Manufacturers = () => {
           await handleRefetch();
         } catch (err) {
           const message = (err as ErrorResponse).data.message;
-          showToast({ severity: 'error', summary: 'Error', message });
+          showError(message);
         }
       }}
     />
@@ -150,7 +141,6 @@ export const Manufacturers = () => {
           ></Column>
         </DataTable>
       )}
-      <Toast ref={toastRef} />
     </>
   );
 };

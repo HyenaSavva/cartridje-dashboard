@@ -6,30 +6,25 @@ import { SubmitHandler } from 'react-hook-form';
 import { ErrorResponse } from 'react-router-dom';
 import { Role, RoleCreateRequest, RoleType } from '@/entities/roles';
 import { useFormValidation } from '@/shared/lib';
-import { InputPlaceholder } from '@/shared/ui';
+import { InputPlaceholder, useToast } from '@/shared/ui';
 import { roleSchema } from '../lib';
 
 import styles from './role-form.module.css';
 
-type ToastFunction = (message: string) => void;
-
 interface RoleFormProps {
-  setVisible: (value: boolean) => void;
+  hideForm: () => void;
   handleAction: (roleCreateRequest: RoleCreateRequest) => Promise<Role>;
   actionButtonLabel: string;
-  showSuccess: ToastFunction;
-  showError: ToastFunction;
 }
 
 export const RoleForm: FC<RoleFormProps> = ({
-  setVisible,
+  hideForm,
   handleAction,
-  showSuccess,
-  showError,
   actionButtonLabel = 'Action',
 }) => {
   const { register, handleSubmit, errors } = useFormValidation<RoleCreateRequest>(roleSchema);
   const [selectedRoleType, setSelectedRoleType] = useState<Roles | null>(null);
+  const { showSuccess, showError } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const { onChange: registerOnChange, ...restTypeRegisterProps } = register('type');
 
@@ -45,7 +40,7 @@ export const RoleForm: FC<RoleFormProps> = ({
       showError((err as ErrorResponse).data.message);
     }
     setIsLoading(false);
-    setVisible(false);
+    hideForm();
   };
 
   return (
@@ -79,7 +74,7 @@ export const RoleForm: FC<RoleFormProps> = ({
         )}
       </div>
       <div className={styles.footer}>
-        <Button onClick={() => setVisible(false)} type='button' outlined className={styles.button}>
+        <Button onClick={() => hideForm()} type='button' outlined className={styles.button}>
           Close
         </Button>
         <Button loading={isLoading} type='submit' className={styles.button}>

@@ -1,11 +1,8 @@
-import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 import { Button } from 'primereact/button';
 import { Column } from 'primereact/column';
 import { DataTable } from 'primereact/datatable';
 import { Dialog } from 'primereact/dialog';
-import { Toast } from 'primereact/toast';
 import { useEffect, useState } from 'react';
-import { ErrorResponse } from 'react-router-dom';
 import { CategoryForm } from '@/features/category-form';
 import {
   Category,
@@ -19,34 +16,33 @@ import { useToast } from '@/shared/ui';
 
 import styles from './Categories.module.css';
 
-export const Categories = () => {
-  const [addCategoryDialog, setAddCategoryDialog] = useState(false);
-  const [editCategoryDialog, setEditCategoryDialog] = useState<Category | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<Category | null>(null);
-  const { toastRef, showSuccess, showError } = useToast();
-  const { data, error, refetch } = useGetCategoriesQuery();
-  const [categories, setCategories] = useState<Category[] | null>(data || null);
-  const [[createCategory], [updateCategory], [deleteCategory]] = [
-    useCreateCategoryMutation(),
-    useUpdateCategoryMutation(),
-    useDeleteCategoryMutation(),
-  ];
+const cellPassThroughProps = { bodyCell: { className: styles.tableCell } };
 
-  const closeEditCategoryDialog = () => {
-    setEditCategoryDialog(null);
-    setSelectedCategory(null);
+export const Categories = () => {
+  const { data, error, refetch } = useGetCategoriesQuery();
+  const { showSuccess, showError } = useToast();
+  const [isVisible, setIsVisible] = useState({ add: false, edit: false });
+  const [editCategory, setEditCategory] = useState<Category | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<Category | null>(null);
+  const [categories, setCategories] = useState<Category[] | null>(data || null);
+  const [createCategory] = useCreateCategoryMutation();
+  const [updateCategory] = useUpdateCategoryMutation();
+  const [deleteCategory] = useDeleteCategoryMutation();
+
+  const hide = (dialogType: 'add' | 'edit') => {
+    setIsVisible((prev) => ({ ...prev, [dialogType]: false }));
   };
 
-  const closeCreateCategoryDialog = () => {
-    setAddCategoryDialog(false);
+  const openDialog = (dialogType: 'add' | 'edit') => {
+    setIsVisible((prev) => ({ ...prev, [dialogType]: true }));
     setSelectedCategory(null);
   };
 
   useEffect(() => {
     (async () => {
       await refetch();
-      if (error as FetchBaseQueryError) {
-        showError();
+      if (error) {
+        showError((error as ErrorResponse).data.message);
       }
     })();
   }, []);
@@ -61,7 +57,7 @@ export const Categories = () => {
     await createCategory(categoryCreateRequest).unwrap();
 
   const handleEditCategory = async (categoryEditRequest: CategoryCreateRequest) =>
-    await updateCategory({ id: editCategoryDialog!.id, ...categoryEditRequest }).unwrap();
+    await updateCategory({ id: editCategory!.id, ...categoryEditRequest }).unwrap();
 
   const buttonRight = (
     <Button
@@ -90,34 +86,30 @@ export const Categories = () => {
       <Dialog
         header='Create category'
         draggable={false}
-        visible={addCategoryDialog}
-        onHide={closeCreateCategoryDialog}
+        visible={isVisible['add']}
+        onHide={() => hide('add')}
       >
         <CategoryForm
-          setVisible={setAddCategoryDialog} // TODO: refactor this component
+          hideForm={() => hide('add')}
           actionButtonLabel='Create'
           handleAction={handleCreateCategory}
-          showSuccess={showSuccess}
-          showError={showError}
         />
       </Dialog>
       <Dialog
-        header={`Edit category #${editCategoryDialog?.name}`}
+        header={`Edit category #${editCategory?.name}`}
         draggable={false}
-        visible={editCategoryDialog !== null}
-        onHide={closeEditCategoryDialog}
+        visible={isVisible['edit']}
+        onHide={() => hide('edit')}
       >
         <CategoryForm
-          setVisible={closeEditCategoryDialog}
+          hideForm={() => hide('edit')}
           actionButtonLabel='Edit'
           handleAction={handleEditCategory}
-          showSuccess={showSuccess}
-          showError={showError}
         />
       </Dialog>
       <header className={styles.head}>
         <h1>Categories</h1>
-        <Button onClick={() => setAddCategoryDialog(true)}>Add</Button>
+        <Button onClick={() => openDialog('add')}>Add</Button>
       </header>
       {categories && (
         <DataTable
@@ -137,14 +129,9 @@ export const Categories = () => {
           rowsPerPageOptions={[10, 25, 50]}
           paginator
         >
+          <Column pt={cellPassThroughProps} sortable field='name' header='Name'></Column>
           <Column
-            pt={{ bodyCell: { className: styles.tableCell } }}
-            sortable
-            field='name'
-            header='Name'
-          ></Column>
-          <Column
-            pt={{ bodyCell: { className: styles.tableCell } }}
+            pt={cellPassThroughProps}
             sortable
             field='description'
             header='Description'
@@ -152,24 +139,26 @@ export const Categories = () => {
           <Column
             header='Image'
             body={imageBodyTemplate}
-            headerStyle={{ width: '10%', minWidth: '6rem' }}
-            bodyStyle={{ textAlign: 'center', justifyContent: 'center', padding: '0.25rem 0 0 0' }}
+            headerClassName={styles.header}
+            bodyClassName={styles.body}
           ></Column>
           <Column
-            body={(Category: Category) => (
+            body={(category: Category) => (
               <Button
                 icon='pi pi-pencil'
                 rounded
                 outlined
-                onClick={() => setEditCategoryDialog(Category)}
+                onClick={() => {
+                  setEditCategory(category);
+                  openDialog('edit');
+                }}
               />
             )}
-            headerStyle={{ width: '10%', minWidth: '8rem' }}
+            headerStyle={{ width: '10%' }}
             bodyStyle={{ textAlign: 'center' }}
           ></Column>
         </DataTable>
       )}
-      <Toast ref={toastRef} />
     </>
   );
 };

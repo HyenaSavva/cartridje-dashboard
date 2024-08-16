@@ -1,5 +1,5 @@
 import { Navigate, createBrowserRouter } from 'react-router-dom';
-import { AuthPages, Dashboard, Manufacturers, Roles, Categories } from '@/pages';
+import { AuthPages, Dashboard, Manufacturers, Roles, Categories, Organizations } from '@/pages';
 import { SignUpConfirm, SignUpRedirect, ResetPasswordConfirm } from '@/features/auth';
 import { RequiresQueryParams } from '@/shared';
 import { Layout } from '@/shared/ui';
@@ -46,6 +46,7 @@ export const appRouter = createBrowserRouter([
       { path: 'manufacturers', element: <Manufacturers /> },
       { path: 'roles', element: <Roles /> },
       { path: 'categories', element: <Categories /> },
+      { path: 'organizations', element: <Organizations /> },
     ],
   },
 ]);

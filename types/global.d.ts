@@ -1,6 +1,20 @@
 declare global {
   type Email = string;
 
+  type ErrorResponse = {
+    data: {
+      details: {
+        host: string;
+        ip: string;
+        method: string;
+        path: string;
+        'user-agent': string;
+      };
+      message: string;
+      status: number;
+    };
+  };
+
   type RedirectResponse = { redirectTo: string };
 
   type RootState = import('../src/app/app-store').RootState;

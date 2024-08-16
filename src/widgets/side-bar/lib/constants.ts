@@ -35,6 +35,11 @@ export const firstOptions = [
     icon: 'pi pi-bars',
     to: '/categories',
   },
+  {
+    label: 'Organizations',
+    icon: 'pi pi-briefcase',
+    to: '/organizations',
+  },
 ];
 
 export const secondOptions = [

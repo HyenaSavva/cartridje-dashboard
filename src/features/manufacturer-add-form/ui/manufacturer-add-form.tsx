@@ -1,7 +1,6 @@
 import { Dispatch } from '@reduxjs/toolkit';
 import { Button } from 'primereact/button';
 import { InputText } from 'primereact/inputtext';
-import { Toast } from 'primereact/toast';
 import { FC, SetStateAction } from 'react';
 import { SubmitHandler } from 'react-hook-form';
 import { ErrorResponse } from 'react-router-dom';
@@ -25,7 +24,7 @@ export const ManufacturerAddForm: FC<ManufacturerAddFormProps> = ({ setManufactu
   const { register, handleSubmit } =
     useFormValidation<ManufacturerCreateRequest>(manufacturerSchema);
   const [createManufacturer, { isLoading }] = useCreateManufacturerMutation();
-  const { toastRef, showToast } = useToast();
+  const { showSuccess, showError } = useToast();
 
   const onSubmit: SubmitHandler<ManufacturerCreateRequest> = async (manufacturerCreateRequest) => {
     const { image, ...rest } = manufacturerCreateRequest;
@@ -39,17 +38,9 @@ export const ManufacturerAddForm: FC<ManufacturerAddFormProps> = ({ setManufactu
       const manufacturer = await createManufacturer(request).unwrap();
       setManufacturers((prev) => (prev ? [...prev, manufacturer] : [manufacturer]));
 
-      showToast({
-        severity: 'success',
-        summary: 'Success',
-        message: 'Manufacturer created successfully!',
-      });
+      showSuccess('Manufacturer created successfully!');
     } catch (err) {
-      showToast({
-        severity: 'error',
-        summary: 'Error',
-        message: (err as ErrorResponse).data.message,
-      });
+      showError((err as ErrorResponse).data.message);
     }
   };
 
@@ -58,8 +49,6 @@ export const ManufacturerAddForm: FC<ManufacturerAddFormProps> = ({ setManufactu
       <InputText {...register('name')} placeholder='Name' type='text' id='name' />
       <InputText {...register('description')} placeholder='Description' id='description' />
       <InputText {...register('image')} placeholder='Image' id='image' />
-
-      <Toast ref={toastRef} />
       <Button loading={isLoading} type='submit' className={styles.button}>
         {isLoading ? <></> : <>Create</>}
       </Button>

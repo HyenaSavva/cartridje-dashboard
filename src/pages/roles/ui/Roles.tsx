@@ -3,9 +3,7 @@ import { Button } from 'primereact/button';
 import { Column } from 'primereact/column';
 import { DataTable } from 'primereact/datatable';
 import { Dialog } from 'primereact/dialog';
-import { Toast } from 'primereact/toast';
 import { useEffect, useState } from 'react';
-import { ErrorResponse } from 'react-router-dom';
 import { RoleForm } from '@/features/role-form';
 import {
   Role,
@@ -19,26 +17,25 @@ import { useToast } from '@/shared/ui';
 
 import styles from './Roles.module.css';
 
-export const Roles = () => {
-  const [addRoleDialog, setAddRoleDialog] = useState(false);
-  const [editRoleDialog, setEditRoleDialog] = useState<Role | null>(null);
-  const [selectedRole, setSelectedRole] = useState<Role | null>(null);
-  const { toastRef, showSuccess, showError } = useToast();
-  const { data, error, refetch } = useGetRolesQuery();
-  const [roles, setRoles] = useState<Role[] | null>(data || null);
-  const [[createRole], [updateRole], [deleteRole]] = [
-    useCreateRoleMutation(),
-    useUpdateRoleMutation(),
-    useDeleteRoleMutation(),
-  ];
+const cellPassThroughProps = { bodyCell: { className: styles.tableCell } };
 
-  const closeEditRoleDialog = () => {
-    setEditRoleDialog(null);
-    setSelectedRole(null);
+export const Roles = () => {
+  const { data, error, refetch } = useGetRolesQuery();
+  const { showSuccess, showError } = useToast();
+  const [isVisible, setIsVisible] = useState({ add: false, edit: false });
+  const [editRole, setEditRole] = useState<Role | null>(null);
+  const [selectedRole, setSelectedRole] = useState<Role | null>(null);
+  const [roles, setRoles] = useState<Role[] | null>(data || null);
+  const [createRole] = useCreateRoleMutation();
+  const [updateRole] = useUpdateRoleMutation();
+  const [deleteRole] = useDeleteRoleMutation();
+
+  const hide = (dialogType: 'add' | 'edit') => {
+    setIsVisible((prev) => ({ ...prev, [dialogType]: false }));
   };
 
-  const closeCreateRoleDialog = () => {
-    setAddRoleDialog(false);
+  const openDialog = (dialogType: 'add' | 'edit') => {
+    setIsVisible((prev) => ({ ...prev, [dialogType]: true }));
     setSelectedRole(null);
   };
 
@@ -61,7 +58,7 @@ export const Roles = () => {
     await createRole(roleCreateRequest).unwrap();
 
   const handleEditRole = async (roleEditRequest: RoleCreateRequest) =>
-    await updateRole({ id: editRoleDialog!.id, ...roleEditRequest }).unwrap();
+    await updateRole({ id: editRole!.id, ...roleEditRequest }).unwrap();
 
   const buttonRight = (
     <Button
@@ -86,34 +83,30 @@ export const Roles = () => {
       <Dialog
         header='Create role'
         draggable={false}
-        visible={addRoleDialog}
-        onHide={closeCreateRoleDialog}
+        visible={isVisible['add']}
+        onHide={() => hide('add')}
       >
         <RoleForm
-          setVisible={setAddRoleDialog} // TODO: refactor this component
+          hideForm={() => hide('add')}
           actionButtonLabel='Create'
           handleAction={handleCreateRole}
-          showSuccess={showSuccess}
-          showError={showError}
         />
       </Dialog>
       <Dialog
-        header={`Edit role #${editRoleDialog?.name}`}
+        header={`Edit role #${editRole?.name}`}
         draggable={false}
-        visible={editRoleDialog !== null}
-        onHide={closeEditRoleDialog}
+        visible={isVisible['edit']}
+        onHide={() => hide('edit')}
       >
         <RoleForm
-          setVisible={closeEditRoleDialog}
+          hideForm={() => hide('edit')}
           actionButtonLabel='Edit'
           handleAction={handleEditRole}
-          showSuccess={showSuccess}
-          showError={showError}
         />
       </Dialog>
       <header className={styles.head}>
         <h1>Roles</h1>
-        <Button onClick={() => setAddRoleDialog(true)}>Add</Button>
+        <Button onClick={() => openDialog('add')}>Add</Button>
       </header>
       {roles && (
         <DataTable
@@ -133,25 +126,18 @@ export const Roles = () => {
           rowsPerPageOptions={[10, 25, 50]}
           paginator
         >
-          <Column
-            pt={{ bodyCell: { className: styles.tableCell } }}
-            sortable
-            field='name'
-            header='Name'
-          ></Column>
-          <Column
-            pt={{ bodyCell: { className: styles.tableCell } }}
-            sortable
-            field='type'
-            header='Type'
-          ></Column>
+          <Column pt={cellPassThroughProps} sortable field='name' header='Name'></Column>
+          <Column pt={cellPassThroughProps} sortable field='type' header='Type'></Column>
           <Column
             body={(role: Role) => (
               <Button
                 icon='pi pi-pencil'
                 rounded
                 outlined
-                onClick={() => setEditRoleDialog(role)}
+                onClick={() => {
+                  setEditRole(role);
+                  openDialog('edit');
+                }}
               />
             )}
             headerStyle={{ width: '10%', minWidth: '8rem' }}
@@ -159,7 +145,6 @@ export const Roles = () => {
           ></Column>
         </DataTable>
       )}
-      <Toast ref={toastRef} />
     </>
   );
 };
