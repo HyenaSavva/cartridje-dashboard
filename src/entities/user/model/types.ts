@@ -10,6 +10,7 @@ export type Token = {
 
 export enum UserStates {
   ACTIVE = 'active',
+  PENDING = 'pending',
   EMAIL_CONFIRMATION_PENDING = 'email_confirmation_pending',
 }
 
@@ -26,7 +27,7 @@ export enum RoleTypes {
 export type Credentials = {
   id: number;
   name: string;
-  // roleId: number; not usable in the current state
+  roleId?: number;
   roleName: string;
   roleType: RoleTypes;
   state: UserStates;

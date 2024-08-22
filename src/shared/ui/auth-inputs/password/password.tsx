@@ -6,17 +6,14 @@ import styles from './password.module.css';
 
 interface PasswordProps extends ComponentProps<typeof PrimePassword> {
   error?: string;
-  label: string;
+  label?: string;
 }
 
 export const Password: FC<PasswordProps> = forwardRef(
-  (
-    { error, label, placeholder, id, ...props },
-    ref: ForwardedRef<HTMLInputElement>
-  ) => {
+  ({ error, label, placeholder, id, ...props }, ref: ForwardedRef<HTMLInputElement>) => {
     return (
       <div className={styles.password}>
-        <label htmlFor={id}>{label}</label>
+        {label && <label htmlFor={id}>{label}</label>}
         <PrimePassword
           feedback={false}
           placeholder={placeholder}

@@ -23,7 +23,6 @@ export const categoryApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: [{ type: 'Categories', id: 'LIST' }],
     }),
-
     updateCategory: build.mutation<Category, { id: number } & CategoryCreateRequest>({
       query: ({ id, ...categoryUpdateRequest }) => ({
         url: `${categories}/${id}`,

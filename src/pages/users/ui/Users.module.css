@@ -1,0 +1,31 @@
+.cellHeader {
+  display: flex;
+  gap: 0.5rem;
+  font-weight: bold;
+  align-items: center;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table {
+  height: calc(100% - 80px);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+}
+
+.header {
+  width: 10%;
+  min-width: 6rem;
+}
+
+.body {
+  text-align: center;
+  justify-content: center;
+  padding: 0.25rem 0 0 0;
+}

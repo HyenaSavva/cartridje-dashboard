@@ -6,6 +6,7 @@ export type {
   ForgotPasswordRequest,
   ResetPasswordRequest,
 } from './model/types';
+export { UserStates } from './model/types';
 export {
   useLoginMutation,
   useRegisterMutation,
