@@ -3,6 +3,6 @@ export {
   useGetManufacturersQuery,
   useCreateManufacturerMutation,
   useDeleteManufacturerMutation,
-  usePatchManufacturerMutation,
+  useUpdateManufacturerMutation,
 } from './api/manufacturers-api';
 export type { Manufacturer, ManufacturerCreateRequest } from './model';

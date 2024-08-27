@@ -84,7 +84,7 @@ export const Categories = () => {
   return (
     <>
       <Dialog
-        header='Create category'
+        header='Create Category'
         draggable={false}
         visible={isVisible['add']}
         onHide={() => hide('add')}

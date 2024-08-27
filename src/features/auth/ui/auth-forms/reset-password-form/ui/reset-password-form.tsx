@@ -1,6 +1,4 @@
-import { Toast } from 'primereact/toast';
-
-import { FC, memo } from 'react';
+import { FC } from 'react';
 import { SubmitHandler } from 'react-hook-form';
 import { ErrorResponse, useNavigate } from 'react-router-dom';
 
@@ -20,12 +18,11 @@ type FormValuesProps = {
   confirmPassword: string;
 };
 
-export const ResetPasswordForm: FC = memo(() => {
+export const ResetPasswordForm: FC = () => {
   const { register, handleSubmit, errors } =
     useFormValidation<FormValuesProps>(resetPasswordFormSchema);
   const [resetPassword, { isLoading }] = useResetPasswordMutation();
-  const { toastRef, showToast } = useToast();
-  const navigate = useNavigate();
+  const [{ showError }, navigate] = [useToast(), useNavigate()];
   const { email, token } = useQueryParams();
   const { error: tokenError } = useConfirmTokenQuery({ email, token });
   const { password: passwordError, confirmPassword: confirmPasswordError } = errors;
@@ -39,14 +36,9 @@ export const ResetPasswordForm: FC = memo(() => {
       };
 
       await resetPassword(resetPasswordRequest).unwrap();
-
       navigate('auth/login');
     } catch (err) {
-      showToast({
-        severity: 'error',
-        summary: 'Error',
-        message: (err as ErrorResponse).data?.message,
-      });
+      showError((err as ErrorResponse).data?.message);
     }
   };
 
@@ -72,9 +64,8 @@ export const ResetPasswordForm: FC = memo(() => {
           error={confirmPasswordError?.message}
           label='Confirm Password'
         />
-        <Toast ref={toastRef} />
         <AuthButton loading={isLoading} buttonLabel='Send' />
       </form>
     </div>
   );
-});
+};

@@ -7,18 +7,29 @@ export const manufacturersApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     getManufacturers: build.query<Manufacturer[], void>({
       query: () => ({ url: manufacturer }),
+      providesTags: (result) =>
+        result
+          ? [
+              ...result.map(({ id }) => ({ type: 'Manufacturers' as const, id })),
+              { type: 'Manufacturers', id: 'LIST' },
+            ]
+          : [{ type: 'Manufacturers', id: 'LIST' }],
     }),
     createManufacturer: build.mutation<Manufacturer, ManufacturerCreateRequest>({
       query: (data) => ({ url: manufacturer, method: 'POST', body: data }),
+      invalidatesTags: [{ type: 'Manufacturers', id: 'LIST' }],
+    }),
+    updateManufacturer: build.mutation<Manufacturer, { id: number } & ManufacturerCreateRequest>({
+      query: ({ id, ...manufacturerUpdateRequest }) => ({
+        url: `${manufacturer}/${id}`,
+        method: 'PATCH',
+        body: manufacturerUpdateRequest,
+      }),
+      invalidatesTags: (result, error, { id }) => [{ type: 'Manufacturers', id }],
     }),
     deleteManufacturer: build.mutation<void, number>({
       query: (id) => ({ url: `${manufacturer}/${id}`, method: 'DELETE' }),
-    }),
-    patchManufacturer: build.mutation<
-      Manufacturer,
-      { id: number; data: ManufacturerCreateRequest }
-    >({
-      query: ({ id, data }) => ({ url: `${manufacturer}/${id}`, method: 'PATCH', body: data }),
+      invalidatesTags: (result, error, id) => [{ type: 'Manufacturers', id }],
     }),
   }),
 });
@@ -26,6 +37,6 @@ export const manufacturersApi = baseApi.injectEndpoints({
 export const {
   useGetManufacturersQuery,
   useCreateManufacturerMutation,
+  useUpdateManufacturerMutation,
   useDeleteManufacturerMutation,
-  usePatchManufacturerMutation,
 } = manufacturersApi;

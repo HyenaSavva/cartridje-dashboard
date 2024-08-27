@@ -1,68 +1,69 @@
+import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 import { Button } from 'primereact/button';
 import { Column } from 'primereact/column';
-import { DataTable, DataTableRowEditCompleteEvent } from 'primereact/datatable';
+import { DataTable } from 'primereact/datatable';
 import { Dialog } from 'primereact/dialog';
 import { useEffect, useState } from 'react';
 import { ErrorResponse } from 'react-router-dom';
-import { ManufacturerAddForm } from '@/features/manufacturer-add-form';
+import { ManufacturerForm } from '@/features/manufacturer-form';
 import {
   useGetManufacturersQuery,
   Manufacturer,
   useDeleteManufacturerMutation,
-  usePatchManufacturerMutation,
+  useUpdateManufacturerMutation,
+  ManufacturerCreateRequest,
+  useCreateManufacturerMutation,
 } from '@/entities/manufacturers';
 import { useToast } from '@/shared/ui';
-import { imageBodyTemplate, areaEditor, textEditor } from '../lib';
+import { imageBodyTemplate } from '../lib';
 
 import styles from './Manufacturers.module.css';
 
 export const Manufacturers = () => {
-  const [visible, setVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState({ add: false, edit: false });
   const { error, data, refetch } = useGetManufacturersQuery();
-  const [patchManufacturer] = usePatchManufacturerMutation();
-  const [deleteManufacturer] = useDeleteManufacturerMutation();
+
   const [manufacturers, setManufacturers] = useState<Manufacturer[] | null>(data || null);
   const [selectedManufacturer, setSelectedManufacturer] = useState<Manufacturer | null>(null);
+  const [editManufacturer, setEditManufacturer] = useState<Manufacturer | null>(null);
   const { showError, showSuccess } = useToast();
+  const [updateManufacturer] = useUpdateManufacturerMutation();
+  const [deleteManufacturer] = useDeleteManufacturerMutation();
+  const [createManufacturer] = useCreateManufacturerMutation();
 
-  useEffect(() => {
-    refetch();
-    if (data) {
-      setManufacturers(data);
-    }
-  }, []);
+  const hide = (dialogType: 'add' | 'edit') => {
+    setIsVisible((prev) => ({ ...prev, [dialogType]: false }));
+  };
 
-  useEffect(() => {
-    if (error) {
-      const message = (error as ErrorResponse).data.message;
-      showError(message);
-    }
-  }, [error]);
-
-  const handleRefetch = async () => {
-    await refetch();
+  const openDialog = (dialogType: 'add' | 'edit') => {
+    setIsVisible((prev) => ({ ...prev, [dialogType]: true }));
     setSelectedManufacturer(null);
   };
 
-  const onRowEditComplete = async (e: DataTableRowEditCompleteEvent) => {
-    const { newData } = e;
-    const { id, description, name, image } = newData;
+  useEffect(() => {
+    (async () => {
+      await refetch();
+      if (error as FetchBaseQueryError) {
+        showError();
+      }
+    })();
+  }, []);
 
-    if (!description || !name) {
-      return showError('Name and description must be filled.');
+  useEffect(() => {
+    if (data) {
+      setManufacturers(data);
     }
+  }, [data]);
 
-    try {
-      await patchManufacturer({ id, data: { description, name, image } });
-      await handleRefetch();
-      showSuccess('Manufacturer updated successfully.');
-    } catch (err) {
-      const message = (err as ErrorResponse).data.message;
-      showError(message);
-    }
-  };
+  const handleCreateManufacturer = async (ManufacturerCreateRequest: ManufacturerCreateRequest) =>
+    await createManufacturer(ManufacturerCreateRequest).unwrap();
 
-  const buttonLeft = <Button type='button' icon='pi pi-refresh' text onClick={handleRefetch} />;
+  const handleEditManufacturer = async (ManufacturerEditRequest: ManufacturerCreateRequest) =>
+    await updateManufacturer({ id: editManufacturer!.id, ...ManufacturerEditRequest }).unwrap();
+
+  const buttonLeft = (
+    <Button type='button' icon='pi pi-refresh' text onClick={async () => await refetch()} />
+  );
   const buttonRight = (
     <Button
       type='button'
@@ -70,8 +71,9 @@ export const Manufacturers = () => {
       disabled={!selectedManufacturer}
       onClick={async () => {
         try {
-          selectedManufacturer && (await deleteManufacturer(selectedManufacturer.id));
-          await handleRefetch();
+          await deleteManufacturer(selectedManufacturer!.id).unwrap();
+          setSelectedManufacturer(null);
+          showSuccess('Manufacturer deleted successfully');
         } catch (err) {
           const message = (err as ErrorResponse).data.message;
           showError(message);
@@ -83,26 +85,39 @@ export const Manufacturers = () => {
   return (
     <>
       <Dialog
-        header='Header'
-        visible={visible}
-        style={{ width: '50vw' }}
-        onHide={() => setVisible(false)}
+        header='Create Manufacturer'
+        draggable={false}
+        visible={isVisible['add']}
+        onHide={() => hide('add')}
       >
-        {/* @ts-expect-error - setManufacturers dispatch type */}
-        <ManufacturerAddForm setManufacturers={setManufacturers} />
+        <ManufacturerForm
+          hideForm={() => hide('add')}
+          actionButtonLabel='Create'
+          handleAction={handleCreateManufacturer}
+        />
+      </Dialog>
+      <Dialog
+        header={`Edit Manufacturer #${editManufacturer?.name}`}
+        draggable={false}
+        visible={isVisible['edit']}
+        onHide={() => hide('edit')}
+      >
+        <ManufacturerForm
+          hideForm={() => hide('edit')}
+          actionButtonLabel='Edit'
+          handleAction={handleEditManufacturer}
+        />
       </Dialog>
       <header className={styles.head}>
         <h1>Manufacturers</h1>
-        <Button onClick={() => setVisible(true)}>Add</Button>
+        <Button onClick={() => openDialog('add')}>Add</Button>
       </header>
       {manufacturers && (
         <DataTable
-          pt={{ root: { className: styles.table } }}
+          className={styles.table}
           removableSort
           scrollable
           showGridlines
-          editMode='row'
-          onRowEditComplete={onRowEditComplete}
           selectionMode='single'
           selection={selectedManufacturer!}
           onSelectionChange={(e) => setSelectedManufacturer(e.value)}
@@ -114,13 +129,7 @@ export const Manufacturers = () => {
           paginatorLeft={buttonLeft}
           paginatorRight={buttonRight}
         >
-          <Column
-            pt={{ bodyCell: { className: styles.tableCell } }}
-            sortable
-            field='name'
-            editor={(options) => textEditor(options)}
-            header='Name'
-          ></Column>
+          <Column sortable field='name' header='Name'></Column>
           <Column
             header='Image'
             body={imageBodyTemplate}
@@ -128,14 +137,23 @@ export const Manufacturers = () => {
             bodyStyle={{ textAlign: 'center', justifyContent: 'center', padding: '0.25rem 0 0 0' }}
           ></Column>
           <Column
-            pt={{ bodyCell: { className: styles.tableCell } }}
             sortable
             field='description'
-            editor={(options) => areaEditor(options)}
             header='Description'
+            bodyClassName={styles.description}
           ></Column>
           <Column
-            rowEditor
+            body={(Manufacturer: Manufacturer) => (
+              <Button
+                icon='pi pi-pencil'
+                rounded
+                outlined
+                onClick={() => {
+                  setEditManufacturer(Manufacturer);
+                  openDialog('edit');
+                }}
+              />
+            )}
             headerStyle={{ width: '10%', minWidth: '8rem' }}
             bodyStyle={{ textAlign: 'center' }}
           ></Column>

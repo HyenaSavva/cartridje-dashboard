@@ -1,6 +1,6 @@
 import { Button } from 'primereact/button';
 import { InputMask } from 'primereact/inputmask';
-import { FC, useState } from 'react';
+import { FC } from 'react';
 import { SubmitHandler } from 'react-hook-form';
 import { ErrorResponse } from 'react-router-dom';
 import { Organization, OrganizationCreateRequest } from '@/entities/organizations';
@@ -21,13 +21,11 @@ export const OrganizationForm: FC<OrganizationFormProps> = ({
   handleAction,
   actionButtonLabel = 'Action',
 }) => {
-  const { register, handleSubmit, errors } =
+  const { register, handleSubmit, errors, isSubmitting } =
     useFormValidation<OrganizationCreateRequest>(organizationSchema);
   const { showSuccess, showError } = useToast();
-  const [isLoading, setIsLoading] = useState(false);
 
   const onSubmit: SubmitHandler<OrganizationCreateRequest> = async (organizationCreateRequest) => {
-    setIsLoading(true);
     const inn = organizationCreateRequest.inn.replace(/-/g, '');
     try {
       await handleAction({ inn });
@@ -35,7 +33,6 @@ export const OrganizationForm: FC<OrganizationFormProps> = ({
     } catch (err) {
       showError((err as ErrorResponse).data.message);
     }
-    setIsLoading(false);
     hideForm();
   };
 
@@ -62,8 +59,8 @@ export const OrganizationForm: FC<OrganizationFormProps> = ({
         <Button onClick={() => hideForm()} type='button' outlined className={styles.button}>
           Close
         </Button>
-        <Button loading={isLoading} type='submit' className={styles.button}>
-          {isLoading ? <></> : <>{actionButtonLabel}</>}
+        <Button loading={isSubmitting} type='submit' className={styles.button}>
+          {isSubmitting ? <></> : <>{actionButtonLabel}</>}
         </Button>
       </div>
     </form>

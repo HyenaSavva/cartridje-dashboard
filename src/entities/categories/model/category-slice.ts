@@ -7,6 +7,6 @@ export type Category = {
 
 export type CategoryCreateRequest = {
   description: string;
-  image: string;
+  image?: string;
   name: string;
 };

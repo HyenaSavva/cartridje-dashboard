@@ -32,14 +32,10 @@ export const categoryApi = baseApi.injectEndpoints({
       invalidatesTags: (result, error, { id }) => [{ type: 'Categories', id }],
     }),
     deleteCategory: build.mutation<void, number>({
-      query: (id) => ({
-        url: `${categories}/${id}`,
-        method: 'DELETE',
-      }),
+      query: (id) => ({ url: `${categories}/${id}`, method: 'DELETE' }),
       invalidatesTags: (result, error, id) => [{ type: 'Categories', id }],
     }),
   }),
-  overrideExisting: false,
 });
 
 export const {

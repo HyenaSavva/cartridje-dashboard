@@ -10,5 +10,5 @@ export type Manufacturer = {
 export type ManufacturerCreateRequest = {
   description: string;
   name: string;
-  image: string | null;
+  image?: string;
 };

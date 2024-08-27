@@ -1,6 +1,4 @@
-import { Toast } from 'primereact/toast';
-
-import { FC, memo } from 'react';
+import { FC } from 'react';
 import { SubmitHandler } from 'react-hook-form';
 import { Link, ErrorResponse } from 'react-router-dom';
 
@@ -10,28 +8,18 @@ import { AuthButton, FormInput, FormTitle, useToast } from '@/shared/ui';
 import styles from '../../auth-forms.module.css';
 import { forgotPasswordFormSchema } from '../lib';
 
-export const ForgotPasswordForm: FC = memo(() => {
+export const ForgotPasswordForm: FC = () => {
   const { register, handleSubmit, errors } = useFormValidation(forgotPasswordFormSchema);
   const [forgotPassword, { isLoading }] = useForgotPasswordMutation();
-  const { toastRef, showToast } = useToast();
+  const { showError, showSuccess } = useToast();
   const emailError = errors['email']?.message;
 
   const onSubmit: SubmitHandler<ForgotPasswordRequest> = async (forgotPasswordRequest) => {
     try {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { redirectTo } = await forgotPassword(forgotPasswordRequest).unwrap(); // TODO: make use of redirectTo
-      showToast({
-        severity: 'success',
-        summary: 'Success',
-        message: 'Password reset email sent. Check your inbox.',
-        life: 8000,
-      });
+      showSuccess('Password reset email sent. Check your inbox.', { life: 8000 });
     } catch (err) {
-      showToast({
-        severity: 'error',
-        summary: 'Error',
-        message: (err as ErrorResponse).data?.message,
-      });
+      showError((err as ErrorResponse).data?.message);
     }
   };
 
@@ -42,19 +30,12 @@ export const ForgotPasswordForm: FC = memo(() => {
       </FormTitle>
       <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
         <FormInput {...register('email')} error={emailError} label='Email' />
-        <div
-          style={{
-            userSelect: 'none',
-            display: 'flex',
-            gap: '0.5rem',
-          }}
-        >
+        <div className={styles.forgotOption}>
           <span>Already have an account ?</span>
           <Link to='/auth/login'>Login</Link>
         </div>
-        <Toast ref={toastRef} />
         <AuthButton loading={isLoading} buttonLabel='Send' />
       </form>
     </div>
   );
-});
+};

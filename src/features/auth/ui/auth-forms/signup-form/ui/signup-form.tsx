@@ -1,8 +1,6 @@
-import { Toast } from 'primereact/toast';
-
-import { FC, memo } from 'react';
+import { FC } from 'react';
 import { SubmitHandler } from 'react-hook-form';
-import { useNavigate, useLocation, Link, ErrorResponse } from 'react-router-dom';
+import { useNavigate, Link, ErrorResponse } from 'react-router-dom';
 
 import { SignupRequest, useRegisterMutation } from '@/entities/user';
 import { useFormValidation } from '@/shared/lib';
@@ -10,11 +8,10 @@ import { Password, FormInput, FormTitle, useToast, AuthButton } from '@/shared/u
 import styles from '../../auth-forms.module.css';
 import { signupFormSchema } from '../lib';
 
-export const SignUpForm: FC = memo(() => {
+export const SignUpForm: FC = () => {
   const { register, handleSubmit, errors } = useFormValidation<SignupRequest>(signupFormSchema);
-  const [registerUser, { error, isLoading }] = useRegisterMutation();
-  const { toastRef, showToast } = useToast();
-  const [navigate] = [useNavigate(), useLocation()];
+  const [registerUser, { isLoading }] = useRegisterMutation();
+  const [{ showError }, navigate] = [useToast(), useNavigate()];
   const {
     password: passwordError,
     name: nameError,
@@ -28,12 +25,7 @@ export const SignUpForm: FC = memo(() => {
       const redirectTo = payload.redirectTo;
       navigate(`/redirect/${redirectTo}/?email=${registerRequest.email}`);
     } catch (err) {
-      showToast({
-        severity: 'error',
-        summary: 'Error',
-        message: (err as ErrorResponse).data?.message,
-      });
-      console.log(err, error);
+      showError((err as ErrorResponse).data?.message);
     }
   };
 
@@ -52,9 +44,8 @@ export const SignUpForm: FC = memo(() => {
         <div style={{ userSelect: 'none' }}>
           Already have an account ? <Link to='/auth/login'>Login</Link>
         </div>
-        <Toast ref={toastRef} />
         <AuthButton loading={isLoading} buttonLabel='Register' />
       </form>
     </div>
   );
-});
+};
