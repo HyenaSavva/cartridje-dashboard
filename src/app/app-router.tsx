@@ -7,6 +7,7 @@ import {
   Categories,
   Organizations,
   Users,
+  Products,
 } from '@/pages';
 import { SignUpConfirm, SignUpRedirect, ResetPasswordConfirm } from '@/features/auth';
 import { RequiresQueryParams } from '@/shared';
@@ -56,6 +57,7 @@ export const appRouter = createBrowserRouter([
       { path: 'categories', element: <Categories /> },
       { path: 'organizations', element: <Organizations /> },
       { path: 'users', element: <Users /> },
+      { path: 'products', element: <Products /> },
     ],
   },
 ]);

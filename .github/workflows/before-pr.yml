@@ -16,5 +16,8 @@ jobs:
     - name: Install a project with a clean slate
       run: npm ci
 
+    - name: Building
+      run: npm run build
+
     - name: Check eslint rules
       run: npm run lint

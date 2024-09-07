@@ -4,6 +4,7 @@ declare global {
   type ErrorResponse = {
     data: {
       details: {
+        cause: string;
         host: string;
         ip: string;
         method: string;

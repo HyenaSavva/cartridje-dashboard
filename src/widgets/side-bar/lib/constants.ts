@@ -45,6 +45,11 @@ export const firstOptions = [
     icon: 'pi pi-users',
     to: '/users',
   },
+  {
+    label: 'Products',
+    icon: 'pi pi-shopping-bag',
+    to: '/products',
+  },
 ];
 
 export const secondOptions = [

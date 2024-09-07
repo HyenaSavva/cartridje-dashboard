@@ -1,0 +1,53 @@
+.form {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 32rem;
+  user-select: none;
+}
+
+.footer {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+  justify-content: end;
+}
+
+small {
+  font-size: 12px;
+  font-style: italic;
+  margin-top: 0.5rem;
+  font-weight: 400;
+}
+
+.image {
+  width: 80%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  object-fit: cover;
+}
+
+.imageContainer {
+  height: 14rem;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.formRow {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nameField {
+  width: 100%;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nameField :last-child {
+  display: flex;
+  align-items: center;
+}

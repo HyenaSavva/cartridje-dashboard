@@ -1,0 +1,13 @@
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-weight: 700;
+  width: 100%;
+}
+
+.error {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 12px;
+}

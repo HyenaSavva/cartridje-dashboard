@@ -15,7 +15,7 @@ import {
 } from '@/entities/organizations';
 import { useToast } from '@/shared/ui';
 
-import styles from './organizations.module.css';
+import styles from './Organizations.module.css';
 
 const cellPassThroughProps = { bodyCell: { className: styles.tableCell } };
 

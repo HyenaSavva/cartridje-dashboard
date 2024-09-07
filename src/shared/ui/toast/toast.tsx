@@ -1,12 +1,10 @@
 import { Toast as PrimeToast, ToastMessage } from 'primereact/toast';
 import { createContext, useContext, ReactNode, useRef } from 'react';
-
-type RestToastProps = Omit<ToastMessage, 'severity' | 'summary' | 'detail'>;
 interface ToastContextType {
   showToast: (props: ToastMessage) => void;
-  showSuccess: (message?: string, options?: RestToastProps) => void;
-  showInfo: (message?: string, options?: RestToastProps) => void;
-  showError: (message?: string, options?: RestToastProps) => void;
+  showSuccess: (message?: string, options?: ToastMessage) => void;
+  showInfo: (message?: string, options?: ToastMessage) => void;
+  showError: (message?: string, options?: ToastMessage) => void;
 }
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
@@ -17,14 +15,14 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
   const showToast = ({ severity, summary, detail, ...props }: ToastMessage) =>
     toastRef.current?.show({ severity, summary, detail, ...props });
 
-  const showSuccess = (message = 'Success', options: RestToastProps = {}) =>
-    showToast({ ...options, severity: 'success', summary: 'Success', detail: message });
+  const showSuccess = (message = 'Success', options: ToastMessage = {}) =>
+    showToast({ severity: 'success', summary: 'Success', detail: message, ...options });
 
-  const showInfo = (message = 'Info', options: RestToastProps = {}) =>
-    showToast({ ...options, severity: 'info', summary: 'Info', detail: message });
+  const showInfo = (message = 'Info', options: ToastMessage = {}) =>
+    showToast({ severity: 'info', summary: 'Info', detail: message, ...options });
 
-  const showError = (message = 'An error occurred', options: RestToastProps = {}) =>
-    showToast({ ...options, severity: 'error', summary: 'Error', detail: message });
+  const showError = (message = 'An error occurred', options: ToastMessage = {}) =>
+    showToast({ severity: 'error', summary: 'Error', detail: message, ...options });
 
   return (
     <ToastContext.Provider value={{ showToast, showSuccess, showInfo, showError }}>
