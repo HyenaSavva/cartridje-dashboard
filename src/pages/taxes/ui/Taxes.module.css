@@ -1,0 +1,29 @@
+.header {
+  width: 10%;
+  min-width: 6rem;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.dialog {
+  width: 30vw;
+}
+
+.center {
+  text-align: center;
+}
+
+.options {
+  display: flex;
+  gap: 1rem;
+}

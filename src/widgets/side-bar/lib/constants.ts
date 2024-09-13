@@ -50,6 +50,11 @@ export const firstOptions = [
     icon: 'pi pi-shopping-bag',
     to: '/products',
   },
+  {
+    label: 'Taxes',
+    icon: 'pi pi-money-bill',
+    to: '/taxes',
+  },
 ];
 
 export const secondOptions = [

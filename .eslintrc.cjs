@@ -24,10 +24,7 @@ module.exports = {
     'boundaries/element-types': 'error',
     '@typescript-eslint/no-unused-vars': 'warn',
     '@typescript-eslint/no-explicit-any': 'error',
-    'react-refresh/only-export-components': [
-      'warn',
-      { allowConstantExport: true },
-    ],
+    'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     'object-curly-newline': ['error', { multiline: true, consistent: true }],
   },
 };

@@ -6,3 +6,4 @@ export { Categories } from './categories';
 export { Organizations } from './organizations';
 export { Users } from './users';
 export { Products } from './products';
+export { Taxes } from './taxes';

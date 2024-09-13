@@ -8,6 +8,7 @@ import {
   Organizations,
   Users,
   Products,
+  Taxes,
 } from '@/pages';
 import { SignUpConfirm, SignUpRedirect, ResetPasswordConfirm } from '@/features/auth';
 import { RequiresQueryParams } from '@/shared';
@@ -58,6 +59,7 @@ export const appRouter = createBrowserRouter([
       { path: 'organizations', element: <Organizations /> },
       { path: 'users', element: <Users /> },
       { path: 'products', element: <Products /> },
+      { path: 'taxes', element: <Taxes /> },
     ],
   },
 ]);
