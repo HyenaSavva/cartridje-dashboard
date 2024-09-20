@@ -7,3 +7,4 @@ export { Organizations } from './organizations';
 export { Users } from './users';
 export { Products } from './products';
 export { Taxes } from './taxes';
+export { MarketPlaces } from './market-places';

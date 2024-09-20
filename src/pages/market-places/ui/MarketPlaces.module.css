@@ -1,0 +1,25 @@
+.table {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.dialog {
+  width: 30vw;
+}
+
+.gap {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.options {
+  display: flex;
+  gap: 1rem;
+}
+
+.input {
+  text-align: center;
+  min-width: 10rem;
+}

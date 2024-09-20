@@ -55,6 +55,11 @@ export const firstOptions = [
     icon: 'pi pi-money-bill',
     to: '/taxes',
   },
+  {
+    label: 'Market Places',
+    icon: 'pi pi-map-marker',
+    to: '/market-places',
+  },
 ];
 
 export const secondOptions = [
