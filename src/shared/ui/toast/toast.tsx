@@ -32,6 +32,27 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
   );
 };
 
+/**
+ * Custom hook to access the toast context.
+ * This hook provides methods to show different types of toast messages such as success, info, and error.
+ * @returns {ToastContextType} The toast context containing methods to show toast messages.
+ * @throws {Error} If the hook is used outside of a `ToastProvider`.
+ * @example
+ * ```tsx
+ * import { useToast } from 'path/to/toast';
+ * 
+ * const MyComponent = () => {
+ *   const { showSuccess, showError } = useToast();
+ * 
+ *   const handleClick = () => {
+ *     showSuccess('Operation successful!');
+ *   };
+ * 
+ *   return <button onClick={handleClick}>Show Success Toast</button>;
+ * };
+ * ```
+ */
+
 export const useToast = (): ToastContextType => {
   const context = useContext(ToastContext);
 

@@ -60,6 +60,11 @@ export const firstOptions = [
     icon: 'pi pi-map-marker',
     to: '/market-places',
   },
+  {
+    label: 'Marketables',
+    icon: 'pi pi-shopping-cart',
+    to: '/Marketables',
+  },
 ];
 
 export const secondOptions = [

@@ -9,7 +9,8 @@ import {
   Users,
   Products,
   Taxes,
-  MarketPlaces
+  MarketPlaces,
+  Marketables,
 } from '@/pages';
 import { SignUpConfirm, SignUpRedirect, ResetPasswordConfirm } from '@/features/auth';
 import { RequiresQueryParams } from '@/shared';
@@ -62,6 +63,7 @@ export const appRouter = createBrowserRouter([
       { path: 'products', element: <Products /> },
       { path: 'taxes', element: <Taxes /> },
       { path: 'market-places', element: <MarketPlaces /> },
+      { path: 'marketables', element: <Marketables /> },
     ],
   },
 ]);

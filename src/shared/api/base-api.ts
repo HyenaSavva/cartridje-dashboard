@@ -25,6 +25,7 @@ export const baseApi = createApi({
     'Products',
     'Taxes',
     'Markets',
+    'Marketable',
   ],
   baseQuery,
   endpoints: () => ({}),
