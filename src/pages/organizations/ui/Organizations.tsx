@@ -126,8 +126,27 @@ export const Organizations = () => {
           rowsPerPageOptions={[10, 25, 50]}
           paginator
         >
-          <Column pt={cellPassThroughProps} sortable field='name' header='Name'></Column>
-          <Column pt={cellPassThroughProps} sortable field='type' header='Type'></Column>
+          <Column
+            pt={cellPassThroughProps}
+            sortable
+            align='center'
+            field='inn'
+            header='INN'
+          ></Column>
+          <Column
+            pt={cellPassThroughProps}
+            sortable
+            align='center'
+            field='bic'
+            header='BIC'
+          ></Column>
+          <Column
+            pt={cellPassThroughProps}
+            sortable
+            align='center'
+            field='checking'
+            header='Checking'
+          ></Column>
           <Column
             body={(Organization: Organization) => (
               <Button

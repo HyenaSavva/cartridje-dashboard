@@ -1,11 +1,12 @@
 import { Button } from 'primereact/button';
 import { InputMask } from 'primereact/inputmask';
 import { FC } from 'react';
-import { SubmitHandler } from 'react-hook-form';
+import { Controller, SubmitHandler } from 'react-hook-form';
 import { ErrorResponse } from 'react-router-dom';
+
 import { Organization, OrganizationCreateRequest } from '@/entities/organizations';
 import { useFormValidation } from '@/shared/lib';
-import { InputPlaceholder, useToast } from '@/shared/ui';
+import { FormField, useToast } from '@/shared/ui';
 import { organizationSchema } from '../lib';
 
 import styles from './organization-form.module.css';
@@ -21,14 +22,13 @@ export const OrganizationForm: FC<OrganizationFormProps> = ({
   handleAction,
   actionButtonLabel = 'Action',
 }) => {
-  const { register, handleSubmit, errors, isSubmitting } =
+  const { handleSubmit, control, errors, isSubmitting } =
     useFormValidation<OrganizationCreateRequest>(organizationSchema);
   const { showSuccess, showError } = useToast();
 
   const onSubmit: SubmitHandler<OrganizationCreateRequest> = async (organizationCreateRequest) => {
-    const inn = organizationCreateRequest.inn.replace(/-/g, '');
     try {
-      await handleAction({ inn });
+      await handleAction(organizationCreateRequest);
       showSuccess('Organization processed successfully');
     } catch (err) {
       showError((err as ErrorResponse).data.message);
@@ -38,22 +38,57 @@ export const OrganizationForm: FC<OrganizationFormProps> = ({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-      <div className={styles.cell}>
-        <label htmlFor='inn'>Inn</label>
-        <InputMask
-          {...register('inn')}
-          id='inn'
-          mask='999-999-999'
-          placeholder='999-999-999'
-          tooltip='INN - International Nonproprietary Name'
-          tooltipOptions={{ showDelay: 1000, hideDelay: 1000, position: 'top' }}
+      <FormField label='Inn' error={errors.inn?.message}>
+        <Controller
+          name='inn'
+          control={control}
+          render={({ field }) => (
+            <InputMask
+              {...field}
+              unmask
+              id='inn'
+              mask='999-9999-999'
+              placeholder='999-9999-999'
+              tooltip='INN - International Nonproprietary Name'
+              tooltipOptions={{ showDelay: 1000, hideDelay: 1000, position: 'top' }}
+            />
+          )}
         />
-        {errors.inn ? (
-          <span className={styles.error}>{errors.inn.message}</span>
-        ) : (
-          <InputPlaceholder height={16} />
-        )}
-      </div>
+      </FormField>
+
+      <FormField label='Bic' error={errors.bic?.message}>
+        <Controller
+          name='bic'
+          control={control}
+          render={({ field }) => (
+            <InputMask
+              {...field}
+              unmask
+              id='bic'
+              mask='999-999-999'
+              placeholder='999-999-999'
+              tooltip='BIC - Bank Identifier Code'
+              tooltipOptions={{ showDelay: 1000, hideDelay: 1000, position: 'top' }}
+            />
+          )}
+        />
+      </FormField>
+
+      <FormField label='Checking' error={errors.checking?.message}>
+        <Controller
+          name='checking'
+          control={control}
+          render={({ field }) => (
+            <InputMask
+              {...field}
+              unmask
+              id='checking'
+              mask='99999-99999-99999-99999'
+              placeholder='99999-99999-99999-99999'
+            />
+          )}
+        />
+      </FormField>
 
       <div className={styles.footer}>
         <Button onClick={() => hideForm()} type='button' outlined className={styles.button}>
