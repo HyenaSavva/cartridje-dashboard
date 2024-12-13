@@ -9,8 +9,7 @@ export const MainLayout = () => {
   const location = useLocation();
   const { token } = useAppSelector(selectUserData);
 
-  if (!token) {
-    return <Navigate to='/auth/login' state={{ from: location }} />;
-  }
+  if (!token) return <Navigate to='/auth/login' state={{ from: location }} />;
+
   return <Layout sidebar={<SideBar />} />;
 };

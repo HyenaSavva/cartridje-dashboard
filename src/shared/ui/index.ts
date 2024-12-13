@@ -2,7 +2,6 @@
 export { Layout } from './layout';
 export { Input } from './input';
 export { FormInput, Password } from './auth-inputs';
-export { AuthSideBlock } from './auth-sideblock/auth-sideblock';
 export { InputPlaceholder } from './input-placeholder/input-placeholder';
 export { FormTitle } from './form-title/form-title';
 export { FormOptions } from './form-options/form-options';

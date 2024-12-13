@@ -1,3 +1,5 @@
+import { IconField } from 'primereact/iconfield';
+import { InputIcon } from 'primereact/inputicon';
 import { InputText } from 'primereact/inputtext';
 import { FC, ForwardedRef, forwardRef, ComponentProps } from 'react';
 import { InputPlaceholder } from '@/shared/ui';
@@ -15,15 +17,10 @@ export const FormInput: FC<FormInputProps> = forwardRef(
     return (
       <div className={styles.forminput}>
         <label htmlFor={props?.id}>{label}</label>
-        <span className='p-input-icon-right'>
-          {icon && <i className={icon} />}
-          <InputText
-            {...props}
-            ref={ref}
-            className={styles.primeinput}
-            maxLength={34}
-          />
-        </span>
+        <IconField>
+          <InputIcon className={icon}> </InputIcon>
+          <InputText {...props} ref={ref} className={styles.primeinput} maxLength={34} />
+        </IconField>
         {error ? <small>{error}</small> : <InputPlaceholder />}
       </div>
     );

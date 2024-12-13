@@ -6,9 +6,12 @@
 }
 
 main {
-  width: calc(100% - 260px);
+  width: 100%;
   padding: 2rem;
 
+  justify-content: center;
+  align-items: center;
+  
   display: flex;
   flex-direction: column;
 }

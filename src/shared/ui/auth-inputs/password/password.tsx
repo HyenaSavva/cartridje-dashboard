@@ -20,12 +20,9 @@ export const Password: FC<PasswordProps> = forwardRef(
           toggleMask
           inputRef={ref}
           inputId={id}
-          inputClassName={styles.primepassword}
-          pt={{
-            input: { ...props },
-            showIcon: { cursor: 'pointer' },
-            hideIcon: { cursor: 'pointer' },
-          }}
+          inputClassName={styles.input}
+          className={styles.primepassword}
+          pt={{ input: { ...props } }}
           maxLength={34}
         />
         {error ? <small>{error}</small> : <InputPlaceholder />}
