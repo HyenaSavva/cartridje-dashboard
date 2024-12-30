@@ -16,7 +16,7 @@ import {
   useUpdateTaxMutation,
   StatusSeverity,
 } from '@/entities/tax';
-import { useToast } from '@/shared';
+import { useToast, MotionFallback } from '@/shared';
 
 import styles from './Taxes.module.css';
 
@@ -100,7 +100,7 @@ export const Taxes = () => {
   );
 
   return (
-    <>
+    <MotionFallback>
       <Dialog
         header='Add Tax'
         visible={isVisible.add}
@@ -155,6 +155,6 @@ export const Taxes = () => {
         ></Column>
         <Column field='type' header='Type' sortable align='center' body={bodyTypeTemplate}></Column>
       </DataTable>
-    </>
+    </MotionFallback>
   );
 };

@@ -13,7 +13,7 @@ import {
   useGetMarketsQuery,
   useUpdateMarketMutation,
 } from '@/entities/market-places';
-import { useToast } from '@/shared';
+import { MotionFallback, useToast } from '@/shared';
 
 import styles from './MarketPlaces.module.css';
 
@@ -74,7 +74,7 @@ export const MarketPlaces = () => {
   );
 
   return (
-    <>
+    <MotionFallback>
       <Dialog
         header='Update Market Place'
         visible={isVisible}
@@ -124,6 +124,6 @@ export const MarketPlaces = () => {
           )}
         ></Column>
       </DataTable>
-    </>
+    </MotionFallback>
   );
 };

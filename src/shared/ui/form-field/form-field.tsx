@@ -11,6 +11,6 @@ export const FormField: FC<{
   <div className={styles.cell}>
     {label && <label>{label}</label>}
     {children}
-    {error ? <span className={styles.error}>{error}</span> : <InputPlaceholder height={16} />}
+    {error ? <span className={styles.error}>{error}</span> : <InputPlaceholder />}
   </div>
 );

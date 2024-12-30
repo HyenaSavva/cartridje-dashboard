@@ -1,5 +1,6 @@
 /* eslint-disable import/no-internal-modules */
-export { userSlice, selectUserData, setUser } from './model';
+export { userSlice, selectUserData, setUser, deleteUser, setTheme } from './model';
+export { useTheme } from './lib/useTheme';
 export type {
   LoginRequest,
   SignupRequest,

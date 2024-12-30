@@ -1,3 +1,49 @@
+@layer tailwind-base, primereact, tailwind-utilities;
+
+@layer tailwind-utilities {
+  @tailwind components;
+  @tailwind utilities;
+}
+
+.p-overlaypanel:before,
+.p-overlaypanel:after {
+  display: none !important;
+}
+
+.w-inherit {
+  width: inherit;
+}
+
+.h-inherit {
+  height: inherit;
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.8rem;
+}
+
+.form-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 400px;
+  gap: 1rem;
+}
+
+/* */
+
+.table {
+  height: calc(100% - 80px);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+}
+
 * {
   box-sizing: border-box;
 }

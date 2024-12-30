@@ -8,4 +8,4 @@ export type {
   ResetPasswordRequest,
   ValidateTokenRequest,
 } from './types';
-export { userSlice, selectUserData, setUser } from './slice';
+export { userSlice, selectUserData, setUser, deleteUser, setTheme } from './slice';

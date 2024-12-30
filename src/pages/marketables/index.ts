@@ -1,2 +1,3 @@
 /* eslint-disable import/no-internal-modules */
-export { Marketables } from './ui/Marketables';
+import { Marketables } from './ui/Marketables';
+export default Marketables;

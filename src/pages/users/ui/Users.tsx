@@ -16,7 +16,7 @@ import {
   useDeleteUserMutation,
   useGetUserQuery,
 } from '@/entities/users';
-import { useToast } from '@/shared/ui';
+import { MotionFallback, useToast } from '@/shared/ui';
 
 import styles from './Users.module.css';
 
@@ -103,7 +103,7 @@ export const Users = () => {
     await updateUser({ id: selectedUser!.id, ...UserEditRequest }).unwrap();
 
   return (
-    <>
+    <MotionFallback>
       <Dialog header='Create User' visible={isVisible['add']} onHide={() => hide('add')}>
         <UsersForm
           hideForm={() => hide('add')}
@@ -188,6 +188,6 @@ export const Users = () => {
           )}
         ></Column>
       </DataTable>
-    </>
+    </MotionFallback>
   );
 };

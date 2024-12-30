@@ -14,7 +14,7 @@ import {
   ManufacturerCreateRequest,
   useCreateManufacturerMutation,
 } from '@/entities/manufacturers';
-import { useToast } from '@/shared/ui';
+import { MotionFallback, useToast } from '@/shared/ui';
 import { imageBodyTemplate } from '../lib';
 
 import styles from './Manufacturers.module.css';
@@ -83,7 +83,7 @@ export const Manufacturers = () => {
   );
 
   return (
-    <>
+    <MotionFallback>
       <Dialog
         header='Create Manufacturer'
         draggable={false}
@@ -159,6 +159,6 @@ export const Manufacturers = () => {
           ></Column>
         </DataTable>
       )}
-    </>
+    </MotionFallback>
   );
 };

@@ -1,4 +1,4 @@
-import * as z from 'zod';
+import z from 'zod';
 import { Currency } from '@/shared';
 
 const enumCurrencies = Object.values(Currency) as [Currency, ...Currency[]];

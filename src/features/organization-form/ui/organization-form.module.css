@@ -14,12 +14,6 @@
   justify-content: end;
 }
 
-small {
-  font-size: 12px;
-  font-style: italic;
-  margin-top: 0.5rem;
-  font-weight: 400;
-}
 
 .image {
   width: 80%;

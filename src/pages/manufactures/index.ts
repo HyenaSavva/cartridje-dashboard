@@ -1,2 +1,3 @@
 /* eslint-disable import/no-internal-modules */
-export { Manufacturers } from './ui/Manufacturers';
+import { Manufacturers } from './ui/Manufacturers';
+export default Manufacturers;

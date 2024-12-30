@@ -1,2 +1,2 @@
-/* eslint-disable import/no-internal-modules */
-export { AuthPages } from './ui/auth-pages';
+import { AuthPages } from './auth-pages';
+export default AuthPages;

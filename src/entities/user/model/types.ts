@@ -14,6 +14,11 @@ export enum UserStates {
   EMAIL_CONFIRMATION_PENDING = 'email_confirmation_pending',
 }
 
+export enum UserThemes {
+  LIGHT = 'light',
+  DARK = 'dark',
+}
+
 export enum Roles {
   Root = 'Root',
 }
@@ -36,6 +41,7 @@ export type Credentials = {
 
 export type User = {
   token: string | null;
+  theme: UserThemes;
   credentials: Credentials | null;
 };
 

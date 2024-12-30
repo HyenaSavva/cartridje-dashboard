@@ -10,3 +10,4 @@ export { Confirm } from './confirm/confirm';
 export { ConfirmButton } from './confirm-button/confirm-button';
 export { FormField } from './form-field/form-field';
 export { useToast } from './toast';
+export { MotionFallback } from './motion-fallback/motion-fallback';

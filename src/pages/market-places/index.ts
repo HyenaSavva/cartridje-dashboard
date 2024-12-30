@@ -1,2 +1,3 @@
 /* eslint-disable import/no-internal-modules */
-export { MarketPlaces } from './ui/MarketPlaces';
+import { MarketPlaces } from './ui/MarketPlaces';
+export default MarketPlaces;

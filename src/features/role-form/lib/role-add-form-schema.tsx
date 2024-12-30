@@ -1,4 +1,4 @@
-import * as z from 'zod';
+import z from 'zod';
 import { RoleType } from '@/entities/roles';
 
 export const roleSchema = z.object({

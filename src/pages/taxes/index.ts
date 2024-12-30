@@ -1,2 +1,3 @@
 /* eslint-disable import/no-internal-modules */
-export { Taxes } from './ui/Taxes';
+import { Taxes } from './ui/Taxes';
+export default Taxes;

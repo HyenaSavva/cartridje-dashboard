@@ -12,7 +12,7 @@ import {
   useGetMarketablesQuery,
   useUpdateMarketablesMutation,
 } from '@/entities/marketables';
-import { useToast } from '@/shared';
+import { MotionFallback, useToast } from '@/shared';
 
 import styles from './Marketables.module.css';
 
@@ -48,7 +48,6 @@ export const Marketables = () => {
       return showSuccess(
         `Marketable received from server ${JSON.stringify(marketPlace, null, ' ')}`
       );
-    console.log('isSuccess', isError);
 
     if (isError) return showError('Failed to fetch marketable');
   }, [isSuccess]);
@@ -74,7 +73,7 @@ export const Marketables = () => {
   );
 
   return (
-    <>
+    <MotionFallback>
       <Dialog
         header='Update Marketable'
         visible={isVisible}
@@ -123,6 +122,6 @@ export const Marketables = () => {
           )}
         ></Column>
       </DataTable>
-    </>
+    </MotionFallback>
   );
 };

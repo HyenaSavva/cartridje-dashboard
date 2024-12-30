@@ -6,7 +6,6 @@ import { PersistGate } from 'redux-persist/integration/react';
 import { appRouter } from './app-router';
 import { persistedStore, store } from './app-store';
 
-import 'primereact/resources/themes/lara-light-indigo/theme.css';
 import 'primeicons/primeicons.css';
 import './base.css';
 

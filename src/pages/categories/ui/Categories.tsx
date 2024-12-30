@@ -14,10 +14,6 @@ import {
 } from '@/entities/categories';
 import { useToast } from '@/shared/ui';
 
-import styles from './Categories.module.css';
-
-const cellPassThroughProps = { bodyCell: { className: styles.tableCell } };
-
 export const Categories = () => {
   const { data, error, refetch } = useGetCategoriesQuery();
   const { showSuccess, showError } = useToast();
@@ -107,7 +103,7 @@ export const Categories = () => {
           handleAction={handleEditCategory}
         />
       </Dialog>
-      <header className={styles.head}>
+      <header className='flex justify-between'>
         <h1>Categories</h1>
         <Button onClick={() => openDialog('add')}>Add</Button>
       </header>
@@ -124,23 +120,18 @@ export const Categories = () => {
           paginatorLeft={<></>}
           paginatorRight={buttonRight}
           value={categories}
-          className={styles.table}
+          className='table'
           rows={10}
           rowsPerPageOptions={[10, 25, 50]}
           paginator
         >
-          <Column pt={cellPassThroughProps} sortable field='name' header='Name'></Column>
-          <Column
-            pt={cellPassThroughProps}
-            sortable
-            field='description'
-            header='Description'
-          ></Column>
+          <Column sortable field='name' header='Name'></Column>
+          <Column sortable field='description' header='Description'></Column>
           <Column
             header='Image'
             body={imageBodyTemplate}
-            headerClassName={styles.header}
-            bodyClassName={styles.body}
+            headerClassName='w-[10%]'
+            bodyClassName='text-center'
           ></Column>
           <Column
             body={(category: Category) => (
@@ -154,8 +145,8 @@ export const Categories = () => {
                 }}
               />
             )}
-            headerStyle={{ width: '10%' }}
-            bodyStyle={{ textAlign: 'center' }}
+            headerClassName='w-[10%]'
+            bodyClassName='text-center'
           ></Column>
         </DataTable>
       )}

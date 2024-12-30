@@ -1,2 +1,3 @@
 /* eslint-disable import/no-internal-modules */
-export { Products } from './ui/Products';
+import { Products } from './ui/Products';
+export default Products;

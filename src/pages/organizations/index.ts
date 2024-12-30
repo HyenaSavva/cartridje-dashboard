@@ -1,2 +1,3 @@
 /* eslint-disable import/no-internal-modules */
-export { Organizations } from './ui/Organizations';
+import { Organizations } from './ui/Organizations';
+export default Organizations;

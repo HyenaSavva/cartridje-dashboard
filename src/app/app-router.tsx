@@ -1,18 +1,22 @@
+import { lazy } from 'react';
 import { Navigate, createBrowserRouter } from 'react-router-dom';
-import {
-  AuthPages,
-  Dashboard,
-  Manufacturers,
-  Roles,
-  Categories,
-  Organizations,
-  Users,
-  Products,
-  Taxes,
-  MarketPlaces,
-  Marketables,
-} from '@/pages';
-import { SignUpConfirm, SignUpRedirect, ResetPasswordConfirm } from '@/features/auth';
+
+const AuthPages = lazy(() => import('@/pages/auth-pages'));
+const Dashboard = lazy(() => import('@/pages/dashboard'));
+const Manufacturers = lazy(() => import('@/pages/manufactures'));
+const Roles = lazy(() => import('@/pages/roles'));
+const Categories = lazy(() => import('@/pages/categories'));
+const Organizations = lazy(() => import('@/pages/organizations'));
+const Users = lazy(() => import('@/pages/users'));
+const Products = lazy(() => import('@/pages/products'));
+const Taxes = lazy(() => import('@/pages/taxes'));
+const MarketPlaces = lazy(() => import('@/pages/market-places'));
+const Marketables = lazy(() => import('@/pages/marketables'));
+const Settings = lazy(() => import('@/pages/settings'));
+const Profile = lazy(() => import('@/pages/profile'));
+const Page404 = lazy(() => import('@/pages/404'));
+
+import { SignUpConfirm, SignUpRedirect, ResetPasswordConfirm, Logout } from '@/features/auth';
 import { RequiresQueryParams } from '@/shared';
 import { Layout } from '@/shared/ui';
 import { MainLayout, AuthLayout } from './layouts';
@@ -26,6 +30,7 @@ export const appRouter = createBrowserRouter([
       { path: '*', element: <AuthPages /> },
     ],
   },
+  { path: '/auth/logout', element: <Layout />, children: [{ path: '', element: <Logout /> }] },
   {
     path: '/redirect',
     element: (
@@ -50,8 +55,7 @@ export const appRouter = createBrowserRouter([
   {
     path: '/',
     element: <MainLayout />,
-    errorElement: <>404</>,
-
+    errorElement: <Page404 />,
     children: [
       { path: '*', element: <Navigate to='/' /> },
       { path: 'dashboard', element: <Dashboard /> },
@@ -64,6 +68,9 @@ export const appRouter = createBrowserRouter([
       { path: 'taxes', element: <Taxes /> },
       { path: 'market-places', element: <MarketPlaces /> },
       { path: 'marketables', element: <Marketables /> },
+      { path: 'settings', element: <Settings /> },
+      { path: 'profile', element: <Profile /> },
+      { path: 'notfound', element: <Page404 /> },
     ],
   },
 ]);

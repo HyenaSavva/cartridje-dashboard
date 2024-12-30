@@ -1,2 +1,1 @@
-// eslint-disable-next-line import/no-internal-modules
-export { LoginForm } from './ui/login-form';
+export { LoginForm } from './login-form';

@@ -1,4 +1,4 @@
-import * as z from 'zod';
+import z from 'zod';
 import { UserStates } from '@/entities/user';
 
 export const usersSchema = z.object({

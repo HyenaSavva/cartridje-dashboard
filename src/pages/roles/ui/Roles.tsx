@@ -13,7 +13,7 @@ import {
   useGetRolesQuery,
   useUpdateRoleMutation,
 } from '@/entities/roles';
-import { useToast } from '@/shared/ui';
+import { MotionFallback, useToast } from '@/shared/ui';
 
 import styles from './Roles.module.css';
 
@@ -79,7 +79,7 @@ export const Roles = () => {
   );
 
   return (
-    <>
+    <MotionFallback className='flex flex-col gap-4'>
       <Dialog
         header='Create role'
         draggable={false}
@@ -145,6 +145,6 @@ export const Roles = () => {
           ></Column>
         </DataTable>
       )}
-    </>
+    </MotionFallback>
   );
 };

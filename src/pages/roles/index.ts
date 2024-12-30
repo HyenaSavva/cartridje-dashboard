@@ -1,2 +1,3 @@
 /* eslint-disable import/no-internal-modules */
-export { Roles } from './ui/Roles';
+import { Roles } from './ui/Roles';
+export default Roles;

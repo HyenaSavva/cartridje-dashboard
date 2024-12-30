@@ -26,10 +26,3 @@
   width: 100%;
   justify-content: end;
 }
-
-small {
-  font-size: 12px;
-  font-style: italic;
-  margin-top: 0.5rem;
-  font-weight: 400;
-}

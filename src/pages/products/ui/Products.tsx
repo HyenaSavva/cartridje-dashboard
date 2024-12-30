@@ -12,7 +12,7 @@ import {
   useUpdateProductMutation,
   type Product,
 } from '@/entities/products';
-import { useToast } from '@/shared/ui';
+import { MotionFallback, useToast } from '@/shared/ui';
 import { imageBodyTemplate, priceBodyTemplate } from '../lib';
 
 import styles from './Products.module.css';
@@ -98,7 +98,7 @@ export const Products = () => {
     await updateProduct({ id: selectedProduct!.id, ...productRequest }).unwrap();
 
   return (
-    <>
+    <MotionFallback>
       <Dialog header='Create product' visible={isVisible['add']} onHide={() => hide('add')}>
         <ProductForm
           hideForm={() => hide('add')}
@@ -184,6 +184,6 @@ export const Products = () => {
           ></Column>
         </DataTable>
       </div>
-    </>
+    </MotionFallback>
   );
 };

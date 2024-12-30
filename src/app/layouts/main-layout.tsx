@@ -1,6 +1,5 @@
 import { Navigate, useLocation } from 'react-router-dom';
-
-import { SideBar } from '@/widgets/side-bar';
+import { Navigation } from '@/widgets/navigation';
 import { selectUserData } from '@/entities/user';
 import { useAppSelector } from '@/shared/model';
 import { Layout } from '@/shared/ui';
@@ -11,5 +10,5 @@ export const MainLayout = () => {
 
   if (!token) return <Navigate to='/auth/login' state={{ from: location }} />;
 
-  return <Layout sidebar={<SideBar />} />;
+  return <Layout navigation={<Navigation />} />;
 };

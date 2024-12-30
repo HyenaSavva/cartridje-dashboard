@@ -1,5 +1,6 @@
-// type DashboardProps = {  };
+import { FC } from 'react';
+import { MotionFallback } from '@/shared/ui';
 
-export const Dashboard = () => {
-  return <>Dashboard</>;
+export const Dashboard: FC = () => {
+  return <MotionFallback>Dashboard</MotionFallback>;
 };
