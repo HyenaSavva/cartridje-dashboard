@@ -1,27 +1,29 @@
-# React + TypeScript + Vite
+# Cartridge Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This repository represents a portion of a larger private project, extracted for portfolio demonstration purposes.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React** with TypeScript
+- **Vite** for build tooling
+- **Redux Toolkit** for state management
+- **Feature-Sliced Design** architecture
+- Modern CSS modules for styling
 
-## Expanding the ESLint configuration
+## Key Features
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+- Authentication system with form validation
+- Responsive dashboard layout
+- Modular component architecture
+- Clean separation of concerns (entities, features, widgets, pages)
+- Type-safe API integration
 
-- Configure the top-level `parserOptions` property like this:
+## Architecture
 
-```js
-   parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-   },
-```
+The project follows Feature-Sliced Design methodology with clear separation between:
+- **Pages** - Route-level components
+- **Features** - Business logic components
+- **Entities** - Domain models
+- **Shared** - Reusable utilities and UI components
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+*Note: This is a portfolio excerpt from a larger private application.*
